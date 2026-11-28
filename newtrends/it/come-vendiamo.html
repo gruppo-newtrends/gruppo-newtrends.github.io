@@ -166,13 +166,13 @@
 <section class="sec" id="foto" style="padding-top:0"><div class="wrap cv-ba-grid">
 <div><p class="eyebrow">Prima e dopo</p><h2 style="margin:14px 0 18px">La stessa foto, <em>con un'altra luce.</em></h2>
 <p class="lead">Ritocchiamo le foto: esposizione, luce e colori naturali. Nessun oggetto aggiunto o tolto: l'acquirente vede la casa vera, al suo meglio.</p>
-<div class="tabs" role="group" aria-label="Scegliere la foto"><button type="button" aria-pressed="true" data-k="camera">Camera</button><button type="button" aria-pressed="false" data-k="soggiorno">Soggiorno</button><button type="button" aria-pressed="false" data-k="terrazza">Terrazza</button></div></div>
+<div class="tabs" role="group" aria-label="Scegliere la foto"><button type="button" aria-pressed="true" data-k="soggiorno" data-n="Soggiorno di una casa in vendita a Riva San Vitale (Rif. 1673).">Soggiorno</button><button type="button" aria-pressed="false" data-k="cucina" data-n="Cucina della stessa casa a Riva San Vitale (Rif. 1673).">Cucina</button><button type="button" aria-pressed="false" data-k="zonagiorno" data-n="Zona giorno di un appartamento in vendita a Ponte Tresa (Rif. 1663).">Zona giorno</button></div></div>
 <div><div class="ba" id="ba" style="--p:50%">
-<img class="after" src="../assets/come-vendiamo/pd-camera-dopo.webp" alt="Dopo: la foto ritoccata" width="1200" height="675">
-<img class="before" src="../assets/come-vendiamo/pd-camera-prima.webp" alt="Prima: la foto di partenza" width="1200" height="675">
+<img class="after" src="../assets/come-vendiamo/pd-soggiorno-dopo.webp" alt="Dopo: la foto ritoccata" width="1600" height="900">
+<img class="before" src="../assets/come-vendiamo/pd-soggiorno-prima.webp" alt="Prima: la foto di partenza" width="1600" height="900">
 <span class="hd" aria-hidden="true"></span><span class="tg l" aria-hidden="true">Prima</span><span class="tg r" aria-hidden="true">Dopo</span>
 <input type="range" min="0" max="100" value="50" aria-label="Confronto prima e dopo: trascini per spostare la linea"></div>
-<p class="cv-note">Trascini la linea. Foto di un immobile in vendita a Cadempino (Rif. 1658).</p></div>
+<p class="cv-note"><strong>Ritocco professionale: luce e colori. Nessun oggetto aggiunto.</strong> Trascini la linea. <span id="ba-n">Soggiorno di una casa in vendita a Riva San Vitale (Rif. 1673).</span></p></div>
 </div></section>
 
 <section class="sec" id="render" style="padding-top:0"><div class="wrap">
@@ -270,6 +270,6 @@
 function set(v){ba.style.setProperty('--p',v+'%');r.setAttribute('aria-valuetext',v+'% prima, '+(100-v)+'% dopo')}
 r.addEventListener('input',function(){set(r.value)});
 var tabs=document.querySelectorAll('#foto .tabs button');
-tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false')});var k=t.getAttribute('data-k');A.src=base+k+'-dopo.webp';Bf.src=base+k+'-prima.webp';r.value=50;set(50)})});
-['soggiorno','terrazza'].forEach(function(k){['prima','dopo'].forEach(function(s){var i=new Image();i.src=base+k+'-'+s+'.webp'})})})();
+tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false')});var k=t.getAttribute('data-k'),nn=document.getElementById('ba-n');A.src=base+k+'-dopo.webp';Bf.src=base+k+'-prima.webp';if(nn)nn.textContent=t.getAttribute('data-n')||'';r.value=50;set(50)})});
+['cucina','zonagiorno'].forEach(function(k){['prima','dopo'].forEach(function(s){var i=new Image();i.src=base+k+'-'+s+'.webp'})})})();
 </script></body></html>
