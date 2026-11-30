@@ -145,3 +145,31 @@ var cf=$("#calc");if(cf){var pr=parseFloat(cf.dataset.price);var sl=$("#own");fu
   if(fine){c.addEventListener("pointermove",function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transition="transform .15s";c.style.setProperty("--ty",(x*8).toFixed(2)+"deg");c.style.setProperty("--tx",(-y*6).toFixed(2)+"deg");if(img){img.style.setProperty("--px",(-x*8).toFixed(1)+"px");img.style.setProperty("--py",(-y*8).toFixed(1)+"px")}});
    c.addEventListener("pointerleave",function(){c.style.transition="";c.style.setProperty("--ty","0deg");c.style.setProperty("--tx","0deg");if(img){img.style.setProperty("--px","0px");img.style.setProperty("--py","0px")}})}
   else{c.addEventListener("touchstart",function(){c.style.setProperty("--tx","3deg")},{passive:true});c.addEventListener("touchend",function(){c.style.setProperty("--tx","0deg")},{passive:true})}})})();
+
+// 30.11.2026 · telefono più visivo (mobile.py)
+(function(){
+var C=window.NT||{};var M=C.m||{};
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+var phone=matchMedia("(max-width:760px)").matches;
+// paragrafi lunghi: 2 righe + «Scopra di più» (solo telefono, solo testi lunghi; moduli, schede e piede esclusi)
+if(phone&&!/come-vendiamo|privacy|datenschutz|confidentialite|residenza-ferrari|black-friday/.test(location.pathname)){$$("main p").forEach(function(p){
+ if(p.closest("form,.card,.ftr,.pp-desc,.mrev,.mtiles,.lcount-m,.m-count,.revg-acts,.lbox,.cv,.lp-rev,.lp-bf,[data-noclip]")||p.querySelector("a,button,input"))return;
+ var t=(p.textContent||"").trim();if(t.length<110)return;
+ var fs=parseFloat(getComputedStyle(p).fontSize)||16;if(fs<14)return;
+ p.classList.add("mclip");if(p.scrollHeight<=p.clientHeight+4){p.classList.remove("mclip");return}
+ var b=document.createElement("button");b.type="button";b.className="mclip-b";b.textContent=M.more||"Scopra di più";b.setAttribute("aria-expanded","false");
+ b.addEventListener("click",function(){p.classList.remove("mclip");p.setAttribute("tabindex","-1");b.remove();p.focus({preventScroll:true})});p.insertAdjacentElement("afterend",b)})}
+// elenco: pillole dei filtri accese quando hanno un valore, «Ordina» vicino al numero dei risultati
+var fm=document.getElementById("lfilters");
+if(fm){var mark=function(){$$("label",fm).forEach(function(l){var s=l.querySelector("select");if(s)l.classList.toggle("on",!!s.value)})};
+ fm.addEventListener("change",mark);mark();setTimeout(mark,50);
+ var ms=document.getElementById("lf-s-m"),os=fm.elements.s;
+ if(ms&&os){ms.value=os.value;ms.addEventListener("change",function(){os.value=ms.value;if(window.ntFilter)ntFilter()})}
+ var lc=document.getElementById("lcount"),mc=document.getElementById("lcount-m");
+ if(lc&&mc){var cp=function(){mc.textContent=lc.textContent};cp();new MutationObserver(cp).observe(lc,{childList:true,characterData:true,subtree:true})}
+ var rs=document.getElementById("lreset");if(rs)rs.addEventListener("click",function(){setTimeout(function(){mark();if(ms)ms.value=""},0)})}
+// scheda: galleria da sfogliare, contatore «1 / 7»
+$$(".pp-gal").forEach(function(g){var c=g.parentNode.querySelector(".pp-count");if(!c)return;var n=$$(".zoom",g).length;if(n<2){c.remove();return}
+ var u=function(){var z=g.querySelector(".pp-media"),w=z?(z.offsetWidth+6):(g.clientWidth||1);var k=Math.round(g.scrollLeft/w)+1;c.textContent=Math.min(n,Math.max(1,k))+" / "+n};u();
+ g.addEventListener("scroll",function(){requestAnimationFrame(u)},{passive:true})});
+})();
