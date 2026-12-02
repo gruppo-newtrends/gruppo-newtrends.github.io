@@ -3,7 +3,7 @@
 /* v5: Instrument Sans e Bodoni Moda corsivo serviti dal sito (stessi file di Google Fonts, licenza OFL) e precaricati: arrivano prima
    della prima schermata, così il titolo non cambia misura quando arrivano i caratteri (CLS) */
 @font-face{font-family:"cg5 Sans";src:url(fonts/instrument-sans-latin.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:"cg5 Bodoni";src:url(fonts/bodoni-moda-italic-latin.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"cg5 Bodoni";src:url(fonts/bodoni-moda-italic-var-latin.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
 :root{--f-body:"cg5 Sans","Instrument Sans","Helvetica Neue",Arial,sans-serif}
 .cg5{--navy:#0C1D44;--navy2:#071A35;--gold:#E6CF9F;--sky:#9DBEF2;--ice:color-mix(in srgb,var(--surface) 70%,#DCE8FF);--ease:cubic-bezier(.2,.8,.2,1);--hdr:110px;overflow-x:clip}
 .cg5 h2{font-size:clamp(2.1rem,1.3rem + 2.6vw,4rem);line-height:1.02;letter-spacing:-.03em;max-width:16ch}
@@ -298,3 +298,6 @@
 .cg5-figs span{font-size:.875rem}
 @media (max-width:620px){.cg5-hint{font-size:.875rem}.cg5-figs span{font-size:.875rem}}
 /* ---- FINE TIPOGRAFIA ---- */
+/* 02.12.2026: serif corsivo in grassetto (audit): file Bodoni variabile 400-900; 600 sul titolo grandissimo del computer */
+.cg5-big em,.cg5-big em .w,.cg5-big em .w span,.cg5-n,.t-mid b{font-weight:700}
+@media (min-width:1100px){.cg5-big em,.cg5-big em .w,.cg5-big em .w span{font-weight:600}}

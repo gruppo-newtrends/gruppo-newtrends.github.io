@@ -151,13 +151,13 @@ var cf=$("#calc");if(cf){var pr=parseFloat(cf.dataset.price);var sl=$("#own");fu
 var C=window.NT||{};var M=C.m||{};
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 var phone=matchMedia("(max-width:760px)").matches;
-// paragrafi lunghi: 2 righe + «Scopra di più» (solo telefono, solo testi lunghi; moduli, schede e piede esclusi)
+// paragrafi lunghi: 2 righe + «Scopri di più» (solo telefono, solo testi lunghi; moduli, schede e piede esclusi)
 if(phone&&!/come-vendiamo|privacy|datenschutz|confidentialite|residenza-ferrari|black-friday/.test(location.pathname)){$$("main p").forEach(function(p){
  if(p.closest("form,.card,.ftr,.pp-desc,.mrev,.mtiles,.lcount-m,.m-count,.revg-acts,.lbox,.cv,.lp-rev,.lp-bf,[data-noclip]")||p.querySelector("a,button,input"))return;
  var t=(p.textContent||"").trim();if(t.length<110)return;
  var fs=parseFloat(getComputedStyle(p).fontSize)||16;if(fs<14)return;
  p.classList.add("mclip");if(p.scrollHeight<=p.clientHeight+4){p.classList.remove("mclip");return}
- var b=document.createElement("button");b.type="button";b.className="mclip-b";b.textContent=M.more||"Scopra di più";b.setAttribute("aria-expanded","false");
+ var b=document.createElement("button");b.type="button";b.className="mclip-b";b.textContent=M.more||"Scopri di più";b.setAttribute("aria-expanded","false");
  b.addEventListener("click",function(){p.classList.remove("mclip");p.setAttribute("tabindex","-1");b.remove();p.focus({preventScroll:true})});p.insertAdjacentElement("afterend",b)})}
 // elenco: pillole dei filtri accese quando hanno un valore, «Ordina» vicino al numero dei risultati
 var fm=document.getElementById("lfilters");
@@ -173,3 +173,15 @@ $$(".pp-gal").forEach(function(g){var c=g.parentNode.querySelector(".pp-count");
  var u=function(){var z=g.querySelector(".pp-media"),w=z?(z.offsetWidth+6):(g.clientWidth||1);var k=Math.round(g.scrollLeft/w)+1;c.textContent=Math.min(n,Math.max(1,k))+" / "+n};u();
  g.addEventListener("scroll",function(){requestAnimationFrame(u)},{passive:true})});
 })();
+
+/* 02.12.2026: catalogo sul telefono: prime 12 schede visibili, poi «Mostra altri» (rispetta filtri e ordinamento) */
+(function(){var g=document.getElementById("lgrid");if(!g||!window.matchMedia)return;var mq=matchMedia("(max-width:760px)");
+var L={it:["Mostra altri","immobili"],de:["Weitere anzeigen","Objekte"],en:["Show more","properties"],fr:["Voir plus","biens"]}[(document.documentElement.lang||"it").slice(0,2)]||["Mostra altri",""];
+var open=false,wrap=document.createElement("p");wrap.className="lst-more";var b=document.createElement("button");b.type="button";b.className="btn btn-line";wrap.appendChild(b);g.parentNode.insertBefore(wrap,g.nextSibling);
+var busy=false;function apply(){if(busy)return;busy=true;var vis=[].slice.call(g.children).filter(function(c){return c.classList.contains("card")&&!c.hidden});var n=0;
+[].slice.call(g.children).forEach(function(c){c.classList.remove("m-more")});vis.forEach(function(c){n++;if(!open&&n>12)c.classList.add("m-more")});
+var rest=vis.length-12;wrap.hidden=open||rest<=0||!mq.matches;b.textContent=L[0]+" ("+rest+" "+L[1]+")";busy=false}
+b.addEventListener("click",function(){open=true;apply()});
+var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(apply,30)}).observe(g,{attributes:true,subtree:false,childList:true,attributeFilter:["hidden"]});
+[].slice.call(g.children).forEach(function(c){new MutationObserver(function(){clearTimeout(t);t=setTimeout(apply,30)}).observe(c,{attributes:true,attributeFilter:["hidden"]})});
+if(mq.addEventListener)mq.addEventListener("change",apply);apply()})();

@@ -1090,3 +1090,95 @@ svg.st{width:1em;height:1em;fill:currentColor;display:inline-block;vertical-alig
   .facts dd{font-size:.95rem}
   .js .pp-desc.cut .prose{max-height:150px!important}
 }
+
+/* ===== 02.12.2026 correzioni audit ===== */
+/* 1. serif corsivo sempre in grassetto (come nel link in bio) */
+h1 em,h2 em,h3 em,.hero h1 em,.m-hero em,.cg-hero h1 em,.cband h2 em,.rft-h em,.t-mid b,.t-mid b i,.gb-n,.score b,.revg-score b,.tm-av,.tm-ini span,.gold-mark,.lp-hero h1 em{font-weight:700}
+@media (min-width:1100px){.hero h1 em,.zhero h1 em,body .lp-hero h1 em,.rft-h em,.gold-mark,.score b,.revg-score b,.tm-ini span{font-weight:600}}
+
+/* 2. pulsanti: 1) pieno blu  2) contorno  3) WhatsApp verde. Niente quasi nero, niente angoli quadrati */
+.btn{border-radius:999px;font-weight:600}
+.btn-ink{background:transparent;color:var(--ink);border-color:currentColor}
+.btn-ink:hover{background:var(--ink);color:var(--paper)}
+.search .btn,.pg-home .search .btn{border-radius:999px}
+.search-tabs button[aria-selected="true"]{background:var(--brass);color:#fff}
+.badge.sold{background:#0C1830;color:#fff}
+.search,.search-tabs button,.search select{color:#0C1830}
+/* i moduli hanno fondo blu notte: il pulsante pieno resta azzurro (unico caso in cui si usa l'azzurro) */
+/* pulsanti in alto nelle pagine per proprietari */
+.own-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.own-acts .btn{min-height:52px}
+.own-acts .btn-line svg{width:20px;height:20px;fill:currentColor}
+.lp-hero .own-acts .btn-gold{background:var(--sky);color:#0C1D44}
+.lp-hero .own-acts .btn-line{color:#fff;border-color:#ffffff88}
+@media (max-width:760px){
+  .own-acts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:18px}
+  .own-acts .btn{width:100%;justify-content:center}
+}
+
+/* 3. telefono: testo minimo 16 px, etichette minimo 13 px */
+@media (max-width:760px){
+  .btn{font-size:1.0625rem;min-height:52px;padding-inline:1.2rem}
+  .btn-sm{font-size:1rem;min-height:44px}
+  .hdr-tools .btn-sm{min-height:40px}
+  .hero-quick .btn{font-size:1.0625rem}
+  .mobbar a,.mobbar a span,.mobbar .pri{font-size:1rem}
+  .burger,.ftoggle,.share,.share span,.pp-more,.mclip-b,.tabs button,.search-tabs button,.stg{font-size:1rem}
+  .crumbs,.crumbs a,.crumbs span{font-size:.875rem}
+  .f label,.f .check span,.f-note,.cg5-oneof,.cg5-town,.cg5-opt,.cg5-seg-l,.cg5-seg button{font-size:1rem}
+  .note,p.note,.calc label,.calc dt,.calc dd,.count,.lcount-m p,.lcount-m label{font-size:1rem}
+  #lgrid .card-title,.sec .grid:not([data-panel-of]) .card-title,.card-title{font-size:1.0625rem}
+  #lgrid .meta,.sec .grid:not([data-panel-of]) .meta,.meta span,.zm span,.rft-m,.rft-k,.mt span,.mt-let,.mt-let a,.gb-owner,.gb-owner a,.gb-trust li,.feats li,.trust,.trust a,.trust span,.m-count a,.m-count b{font-size:1rem}
+  .facts dt{font-size:.8125rem}.facts dd,.facts dd a{font-size:1rem}
+  .tm-b p,.tm-b small,.tm-b b{font-size:1rem}
+  .stat span,.mrev-n span,.mrev-n b,.mrev-t span,.revg-score span,.cg5-proof span,.cg5-proof b,.cg5-figs span{font-size:1rem}
+  .crow small{font-size:.875rem}.crow b{font-size:1.0625rem}
+  .social a,.ftr li,.ftr li a,.ftr-bot,.ftr-bot a,.ftr-bot span{font-size:1rem}
+  .brand small{font-size:.8125rem}
+  .oitem .k{font-size:.875rem}
+  .search label>span,.sr-z span{font-size:.875rem}
+  .price small{font-size:.875rem}
+  .eyebrow{font-size:.875rem}
+  .badge,#lgrid .badge,.sec .grid:not([data-panel-of]) .badge,.rv-tag,.rf-badge,.rf-u-ref,.vcity,.vstamp,.cv-ex,.cv-k .t{font-size:.8125rem!important}
+  figcaption,.rf-note,.rf-upd,.rf-kick,.rv-note,.hero-cap,.cv-fine,.cv-note,.cv-note span,.cv-note strong,.cg5-hint{font-size:.875rem}
+  .cv-s p,.cv-tv,.cv-tv b,.cv-gold,.cv-gold span,.rx,.rx b,.cv details p,.cv-trust,.cv-trust a,.cv-trust b,.cv-map em,.cv summary{font-size:1rem}
+  .cv-map small,.cv-k small,.cv-num b small{font-size:.8125rem}
+  .cg5-addr,.cg5-direct,.cg5-direct a,.cg5-direct span,.cg5-msg-t,.cg5-slot,.cg5-topics span,.cg5 figcaption{font-size:1rem}
+  .t-mid small,.t-no{font-size:.8125rem}
+  .vpts li,.vfid-p li,.vcard small,.rv-iglink,.rv-who b,.rv-who span{font-size:1rem}
+  .rf-dist span,.rf-num span,.rf-u-acts .btn,.rf-acts .btn,.rf-ghost,.rf p.in{font-size:1rem}
+  .rf-facts dt{font-size:.875rem}
+  .fbar label,.lf-sort{font-size:1rem}
+}
+
+/* 3c. barra fissa del telefono: tre colonne uguali, testo su una riga; sotto 440 px senza icone (nessun pulsante tagliato a 360-390 px) */
+@media (max-width:760px){
+  .mobbar{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .mobbar a{min-width:0;white-space:nowrap;overflow:hidden}
+  .mobbar a span{overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:440px){.mobbar a svg{display:none}}
+/* riquadro Residenza Ferrari (fondo blu notte): pulsante pieno azzurro */
+.rft-in .btn-gold{background:var(--sky);color:#0C1D44}
+
+/* 4. telefono più corto: home e catalogo */
+@media (max-width:760px){
+  /* home: restano ricerca, immobili della settimana, «Come possiamo aiutarti», recensioni (striscia), Residenza Ferrari, Community Gold, contatti.
+     Nascoste solo sul telefono: i 4 percorsi (doppione dei riquadri), le cifre (già nella striscia), le zone (nel menu), il blocco
+     proprietari (già nei riquadri), le situazioni, la squadra (in Chi siamo), il voto Google grande (già nella striscia), l'avviso. */
+  .pg-home .paths,.pg-home .stats-wrap,.pg-home #zone,.pg-home .revg,.pg-home .wrap:has(> .alert){display:none}
+  .pg-home section:has(> .wrap > .owners),.pg-home section:has(> .wrap > .sits),.pg-home section:has(> .wrap > .team){display:none}
+  /* catalogo: 12 schede, poi «Mostra altri» */
+  #lgrid > .card.m-more{display:none}
+  .lst-more{display:flex;justify-content:center;margin:22px 0 4px}
+  .lst-more .btn{width:100%;justify-content:center}
+}
+@media (min-width:761px){.lst-more{display:none!important}}
+/* 3b. telefono: regole più forti dove i fogli di stile vecchi hanno selettori più specifici */
+@media (max-width:760px){
+  .f .f-note,.f label,.f .row label,.cg5-form .cg5-oneof,.cg5-seg button,.cg5-seg-l,.cg5-figs span,.cg5-addr,.cg5-slots .cg5-slot,.cg5-msg p,.cg5-msg b,.cg5-topics span,
+  .rf-agent span,.cv .hero-sub,.cv-tv p,.cv-s p,.cv-s details p,.cv-s summary,.cv-map em,.cv-num li>span,.cv-num li>span a,.fbar label,.box p.note,
+  .rf-num span,.rf-q-grid p,.rf-facts li span,.vfid-p li,.vpts li,.vcard small,.val ul li,.ftr h4,.revg-score span,.cg5-acts .btn,.rf-acts .btn,.rv-iglink,
+  .gb-steps p,.tm-b p,.tm-b small{font-size:1rem!important}
+  .facts dt,.rf-u-dl dt,.cv-map small,.cv-fh small,.hero-cap,.cv-fine,.cv-strip figcaption,.rvi figcaption{font-size:.8125rem!important}
+}

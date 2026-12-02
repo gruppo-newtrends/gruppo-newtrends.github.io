@@ -140,3 +140,5 @@ html.vin .mobbar,html.vin .convbar{transform:translateY(160%)!important;pointer-
 html.vin .convbar{transform:translate(-50%,160%)!important}
 html.vin .wa{opacity:0;visibility:hidden;pointer-events:none}   /* il tasto WhatsApp tondo copriva «Avanti»: nel percorso resta il link WhatsApp sotto il modulo */
 .vres>.vko:first-child{margin-bottom:14px}.vres>.vko:first-child+.vacts{margin:0 0 26px}
+/* 02.12.2026: serif corsivo in grassetto (audit) */
+.vhero h1 em,.vrange{font-weight:700}

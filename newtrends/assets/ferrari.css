@@ -214,3 +214,6 @@
 @media (max-width:640px){.rf-q-grid p{font-size:.9375rem}}
 @media (max-width:899px){.rf-kick{font-size:.875rem;letter-spacing:.06em}}
 /* ---- FINE TIPOGRAFIA ---- */
+/* 02.12.2026: serif corsivo in grassetto (audit), 600 sui titoli grandissimi del computer */
+.rf-h1 em,.rf-w,.rf h2 em,.rf .rf-facts b,.rf .rf-u-price,.rf .rf-num b,.rf .rf-dist b,.rf-gold-mark{font-weight:700!important}
+@media (min-width:1100px){.rf-h1 em,.rf-w,.rf .rf-num b{font-weight:600!important}}
