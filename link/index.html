@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>New Trends · Link</title>
-<meta name="description" content="New Trends SA, fiduciaria immobiliare a Lugano dal 1991: Circuito Gold, immobili in vendita e in affitto, Residenza Ferrari, valutazione del suo immobile, contatti.">
+<meta name="description" content="New Trends SA, fiduciaria immobiliare a Lugano dal 1991: Circuito Gold, immobili in vendita e in affitto, Residenza Ferrari, valuta la tua casa, contatti.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0C1D44">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="../newtrends/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..600&family=Instrument+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,400..800&family=Instrument+Sans:wght@400;600&display=swap">
 <link rel="preload" as="image" href="img/hero-480.webp">
 <style>
 /* 14.11.2026 (Emanuela): ordine per priorità delle richieste e aspetto più curato. Stessi colori e caratteri del sito New Trends.
@@ -32,7 +32,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .ava img{width:100%;height:100%;border-radius:50%;border:3px solid var(--band)}
 .logo{width:170px;height:auto;margin-top:2px}
 .tag{margin:0;color:var(--muted);font-size:.95rem;letter-spacing:.01em}
-.tag em{font-family:var(--serif);font-style:italic;color:var(--fg)}
+.tag em{font-family:var(--serif);font-style:italic;font-weight:700;color:var(--fg)}
 .rate{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.86rem}
 .rate svg{width:13px;height:13px;fill:#F3C14B}.rate .s{display:inline-flex;gap:1px}.rate b{font-weight:600}.rate .go{color:var(--sky);font-weight:600}
 .links{display:grid;gap:10px;margin:22px 0 0;padding:0;list-style:none}
@@ -44,7 +44,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .feat .k{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sky)}
 .feat .k::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 0 0 #9DBEF2aa;animation:pulse 2.4s infinite}
 .feat b{display:block;margin-top:6px;font-size:1.32rem;font-weight:600;line-height:1.15;letter-spacing:-.01em}
-.feat b em{font-family:var(--serif);font-style:italic;font-weight:400}
+.feat b em{font-family:var(--serif);font-style:italic;font-weight:700}
 .feat small{display:block;margin-top:4px;color:#E2E9F6;font-size:.94rem;line-height:1.38}
 .feat .cta{display:inline-flex;align-items:center;gap:8px;justify-self:start;margin-top:12px;padding:.72rem 1.05rem;border-radius:999px;background:var(--brass);color:#fff;font-weight:600;font-size:.95rem}
 .feat .cta::after{content:"→";transition:transform .3s var(--ease)}.feat:hover .cta::after{transform:translateX(3px)}
@@ -55,7 +55,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 .proj .ph{width:104px;height:88px;border-radius:11px;overflow:hidden}
 .proj .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}.proj:hover .ph img{transform:scale(1.06)}
 .proj .k{font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
-.proj b{display:block;font-size:1.1rem;font-weight:600;line-height:1.2}.proj b em{font-family:var(--serif);font-style:italic;font-weight:400}
+.proj b{display:block;font-size:1.1rem;font-weight:600;line-height:1.2}.proj b em{font-family:var(--serif);font-style:italic;font-weight:700}
 .proj small{display:block;color:var(--muted);font-size:.88rem;line-height:1.3;margin-top:2px}
 /* pulsanti grandi con icona e sottotitolo */
 .lk{display:grid;grid-template-columns:46px 1fr 18px;align-items:center;gap:14px;min-height:72px;padding:12px 14px 12px 12px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);transition:background .25s,border-color .25s,transform .2s}
@@ -96,6 +96,19 @@ h2{font-size:.9375rem;letter-spacing:0;text-transform:none}
 .zone span{font-size:.8125rem}
 .foot{font-size:.9375rem}.foot .sm{font-size:.875rem}
 .group small,.proj small{font-size:.9375rem}
+/* TESTI 02.12.2026 (Emanuela «meno scritte, più concretezza»): tolte le frasine sotto i pulsanti, testi in grassetto e da 16px in su. Indietro: staging-linkinbio-0212/prima.html */
+.tag{font-size:1rem;font-weight:600}
+.rate{font-size:1rem}
+.feat .k,.proj .k{font-size:1rem;font-weight:600}
+.feat b{font-size:1.45rem}
+.feat .cta{font-size:1rem}
+.lk b{font-size:1.08rem}
+.lk small,.proj small,.group small{font-size:1rem;font-weight:600;color:var(--muted)}
+.lk{min-height:68px}
+h2{font-size:1rem}
+.map{font-size:1rem}
+.zone span{font-size:1rem}
+.foot{font-size:1rem}.foot .sm{font-size:1rem}
 </style>
 </head>
 <body>
@@ -105,40 +118,39 @@ h2{font-size:.9375rem;letter-spacing:0;text-transform:none}
 <span class="ava rise"><img src="../newtrends/assets/favicon.svg" alt="" width="82" height="82"></span>
 <h1 style="margin:0"><img class="logo rise" style="--i:1" src="img/logo.webp" alt="New Trends" width="600" height="82"></h1>
 <p class="tag rise" style="--i:2">Fiduciaria immobiliare a Lugano <em>dal 1991</em></p>
-<a class="rate rise" style="--i:3" data-l="recensioni" href="https://g.page/r/CS0DEhgR64jXEAE" target="_blank" rel="noopener"><span class="s" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></span><span><b>4,9/5</b> su Google · 83 recensioni</span><span class="go">Leggi</span></a>
+<a class="rate rise" style="--i:3" data-l="recensioni" href="https://g.page/r/CS0DEhgR64jXEAE" target="_blank" rel="noopener"><span class="s" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg></span><span><b>4,9/5</b> su Google · 83 recensioni</span></a>
 </div>
 
 <ul class="links">
-<li class="rise" style="--i:4"><a class="feat gold" data-l="gold" href="https://gruppo-newtrends.github.io/newtrends/it/circuito-gold.html"><img src="../newtrends/assets/img/goldterrazza-960.webp" alt="" width="960" height="720"><span class="k">Circuito Gold</span><b>Gli immobili, <em>prima che siano online</em></b><small>Si entra con una consulenza in ufficio, senza costi né impegno.</small><span class="cta">Richieda la Qualifica Gold</span></a></li>
-<li class="rise" style="--i:5"><a class="lk" data-l="vendita" href="https://gruppo-newtrends.github.io/newtrends/it/immobili.html?c=sale"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5"/><circle cx="12" cy="13.5" r="2.2"/><path d="m13.6 15.1 2.4 2.4"/></svg></span><span><b>Immobili in vendita</b><small>Case e appartamenti in Ticino</small></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
-<li class="rise" style="--i:6"><a class="proj" data-l="residenza-ferrari" href="https://gruppo-newtrends.github.io/newtrends/it/residenza-ferrari.html"><span class="ph"><img src="../newtrends/assets/img/rf/c974053a-480.webp" alt="" width="480" height="270" loading="lazy"></span><span><span class="k">Nuovo progetto</span><b>Residenza <em>Ferrari</em></b><small>Tesserete, a 8 km da Lugano: unità, prezzi e visite</small></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
-<li class="rise" style="--i:7"><a class="lk" data-l="affitto" href="https://gruppo-newtrends.github.io/newtrends/it/immobili.html?c=rent"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2"/></svg></span><span><b>Immobili in affitto</b><small>Appartamenti e case da abitare subito</small></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
-<li class="rise" style="--i:8"><a class="lk" data-l="valutazione" href="https://gruppo-newtrends.github.io/newtrends/it/valutazione-online.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M6 10v10h12V10"/><path d="M9.5 16.5h5M12 14v5"/></svg></span><span><b>Quanto vale la sua casa?</b><small>Valutazione online in 6 passi, senza costi: una prima stima subito</small></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
-<li class="rise" style="--i:8"><a class="lk" data-l="proprietari" href="https://gruppo-newtrends.github.io/newtrends/it/valuta-affida-immobile.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M6 10v10h12V10M10 20v-5h4v5"/></svg></span><span><b>Venda o affidi il suo immobile</b><small>Valutazione senza costi; prima di pubblicarlo lo presentiamo ai membri Gold</small></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
-<li class="rise" style="--i:9"><a class="lk wa" data-l="whatsapp" href="https://wa.me/41768232203?text=Buongiorno%2C%20vi%20scrivo%20da%20Instagram." target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg></span><span><b>Ci scriva su WhatsApp</b><small>Il messaggio è già pronto, lo invia lei</small></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
-<li class="rise row" style="--i:10"><a class="lk" data-l="contatti" href="https://gruppo-newtrends.github.io/newtrends/it/contatti.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg></span><span><b>Contatti e sede</b><small>Via Pretorio 11, Lugano · Lu–Ve 08:30–18:30</small></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+<li class="rise" style="--i:4"><a class="feat gold" data-l="gold" href="https://gruppo-newtrends.github.io/newtrends/it/circuito-gold.html"><img src="../newtrends/assets/img/goldterrazza-960.webp" alt="" width="960" height="720"><span class="k">Circuito Gold</span><b>Le case, <em>prima che vadano online</em></b><span class="cta">Richiedi la Qualifica Gold</span></a></li>
+<li class="rise" style="--i:5"><a class="lk" data-l="vendita" href="https://gruppo-newtrends.github.io/newtrends/it/immobili.html?c=sale"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5.5 9.5V20h13V9.5"/><circle cx="12" cy="13.5" r="2.2"/><path d="m13.6 15.1 2.4 2.4"/></svg></span><span><b>Immobili in vendita</b></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+<li class="rise" style="--i:6"><a class="proj" data-l="residenza-ferrari" href="https://gruppo-newtrends.github.io/newtrends/it/residenza-ferrari.html"><span class="ph"><img src="../newtrends/assets/img/rf/c974053a-480.webp" alt="" width="480" height="270" loading="lazy"></span><span><span class="k">Nuovo progetto</span><b>Residenza <em>Ferrari</em></b><small>Appartamenti nuovi a Tesserete</small></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+<li class="rise" style="--i:7"><a class="lk" data-l="affitto" href="https://gruppo-newtrends.github.io/newtrends/it/immobili.html?c=rent"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8.5-8.5M16 7l2.5 2.5M14 9l2 2"/></svg></span><span><b>Immobili in affitto</b></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+<li class="rise" style="--i:8"><a class="lk" data-l="valutazione" href="https://gruppo-newtrends.github.io/newtrends/it/valutazione-online.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M6 10v10h12V10"/><path d="M9.5 16.5h5M12 14v5"/></svg></span><span><b>Valuta la tua casa online</b></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+<li class="rise" style="--i:8"><a class="lk" data-l="proprietari" href="https://gruppo-newtrends.github.io/newtrends/it/valuta-affida-immobile.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M6 10v10h12V10M10 20v-5h4v5"/></svg></span><span><b>Vendi o affitta la tua casa</b></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+<li class="rise" style="--i:9"><a class="lk wa" data-l="whatsapp" href="https://wa.me/41768232203?text=Buongiorno%2C%20vi%20scrivo%20da%20Instagram." target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg></span><span><b>Scrivici su WhatsApp</b></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+<li class="rise row" style="--i:10"><a class="lk" data-l="contatti" href="https://gruppo-newtrends.github.io/newtrends/it/contatti.html"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg></span><span><b>Contatti e sede</b><small>Via Pretorio 11, Lugano</small></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
 <a class="map" data-l="mappa" href="https://www.google.com/maps/search/?api=1&amp;query=New%20Trends%20SA%2C%20Via%20Pretorio%2011%2C%206900%20Lugano" target="_blank" rel="noopener" aria-label="Via Pretorio 11 su Google Maps"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>Mappa</a></li>
-<li class="rise" style="--i:11"><a class="lk" data-l="sito" href="https://gruppo-newtrends.github.io/newtrends/it/"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span><b>Il sito New Trends</b><small>Tutti gli immobili e chi siamo · IT · DE · EN · FR</small></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
+<li class="rise" style="--i:11"><a class="lk" data-l="sito" href="https://gruppo-newtrends.github.io/newtrends/it/"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span><b>Il sito New Trends</b></span><svg class="ar" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg></a></li>
 </ul>
 
 <h2>Cerca per zona</h2>
 <div class="zones">
 <a class="zone" data-l="zona-lugano" href="https://gruppo-newtrends.github.io/newtrends/it/immobili-lugano.html"><img src="img/lugano-480.webp" alt="" loading="lazy" width="480" height="270"><span>Lugano</span></a>
 <a class="zone" data-l="zona-collina" href="https://gruppo-newtrends.github.io/newtrends/it/immobili-collina-doro.html"><img src="img/collina-480.webp" alt="" loading="lazy" width="480" height="270"><span>Collina d'Oro</span></a>
-<a class="zone" data-l="zona-malcantone" href="https://gruppo-newtrends.github.io/newtrends/it/immobili-malcantone.html"><img src="img/malcantone-480.webp" alt="" loading="lazy" width="480" height="270"><span>Malcantone</span></a>
+<a class="zone" data-l="zona-malcantone" href="https://gruppo-newtrends.github.io/newtrends/it/immobili-malcantone.html"><img src="img/malcantone-480.webp" alt="" loading="lazy" width="480" height="270"><span>Malcan&shy;tone</span></a>
 <a class="zone" data-l="zona-mendrisiotto" href="https://gruppo-newtrends.github.io/newtrends/it/immobili-mendrisiotto.html"><img src="img/mendrisiotto-480.webp" alt="" loading="lazy" width="480" height="270"><span>Mendri­siotto</span></a>
 </div>
 
 <h2>Il gruppo</h2>
 <div class="group">
-<a data-l="architrend" href="https://gruppo-newtrends.github.io/architrend/"><b>Archi Trend</b><small>Progettazione e licenze</small></a>
-<a data-l="ediltrend" href="https://gruppo-newtrends.github.io/ediltrend/"><b>Edil Trend</b><small>Costruzioni e ristrutturazioni</small></a>
+<a data-l="architrend" href="https://gruppo-newtrends.github.io/architrend/"><b>Archi Trend</b><small>Progettazione</small></a>
+<a data-l="ediltrend" href="https://gruppo-newtrends.github.io/ediltrend/"><b>Edil Trend</b><small>Costruzioni</small></a>
 </div>
 
 <footer class="foot">
 <span><a href="tel:+41919210031">+41 91 921 00 31</a> · <a href="mailto:info@new-trends.ch">info@new-trends.ch</a></span>
-<span>New Trends SA · Via Pretorio 11 · 6900 Lugano</span>
-<span class="sm">Parte del Gruppo New Trends · <a href="https://gruppo-newtrends.github.io/newtrends/it/privacy.html" style="font-weight:400">Privacy</a></span>
+<span class="sm">New Trends SA · <a href="https://gruppo-newtrends.github.io/newtrends/it/privacy.html" style="font-weight:400">Privacy</a></span>
 </footer>
 </main>
 <script>
