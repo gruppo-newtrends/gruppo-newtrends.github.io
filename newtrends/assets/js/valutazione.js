@@ -107,6 +107,7 @@
     var t = tipo();
     $$("[data-solo]", app).forEach(function (el) { el.hidden = el.getAttribute("data-solo").split(" ").indexOf(t) < 0; });
     $$("[data-deal-t]", app).forEach(function (el) { var k = el.getAttribute("data-deal-t") + (val("deal") === "affitto" ? "_aff" : ""); if (T[k]) el.textContent = T[k]; });
+    if (cur === N - 1) { var vs = $(".vstima", steps[cur]); if (vs) vs.innerHTML = stimaHtml(V.stima(D, input()), input()); }   // 02.12.2026: la stima PRIMA dei contatti
     if (focus) { var h = $("h2", steps[cur]); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } app.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
   }
   function err(step, msg, el) {
@@ -131,9 +132,8 @@
     }
     if (i === 3) {
       if (val("nome").length < 2) return err(s, T.e_nome, f.nome);
-      var tel = val("telefono").replace(/[^\d+]/g, ""), em = val("email");
-      if (tel.replace(/\D/g, "").length < 9) return err(s, T.e_tel, f.telefono);
-      if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) return err(s, T.e_email, f.email);
+      var ct = val("contatto"), isE = ct.indexOf("@") > -1;
+      if (isE ? !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ct) : ct.replace(/\D/g, "").length < 9) return err(s, T.e_contatto, f.contatto);
       if (!f.consenso.checked) return err(s, T.e_consenso, f.consenso);
     }
     return err(s, "");
@@ -185,7 +185,8 @@
     var righe = [T.m_head + " (" + k + ")", T.l_deal + ": " + optText("deal"), T.l_tipo + ": " + optText("tipo"), T.l_dove + ": " + [val("via"), x.npa + " " + val("comune")].filter(Boolean).join(", ") + (reg ? " (" + reg + ")" : " (" + cn + ")"),
       T.l_mq + ": " + x.mq + " m²" + (val("locali") ? " · " + val("locali") + " " + T.locali_u : "")];
     if (r.ok) righe.push(T.l_stima + ": " + chf(r.min) + " – " + chf(r.max) + (r.deal === "affitto" ? " " + T.al_mese : ""));
-    var payload = { company: C.company || "newtrends", name: val("nome"), email: val("email"), phone: val("telefono"), kind: "Proprietario · valutazione online", town: val("comune"),
+    var ct = val("contatto"), isE = ct.indexOf("@") > -1;
+    var payload = { company: C.company || "newtrends", name: val("nome"), email: isE ? ct : "", phone: isE ? "" : ct, kind: "Proprietario · valutazione online", town: val("comune"),
       message: righe.join("\n"), consent: true, newsletter: false, website: val("website"),
       valutazione: { v: 1, codice: k, pagina: location.pathname, src: srcPagina(), lingua_pagina: lang, deal: x.deal, tipo: x.tipo, npa: x.npa, comune: val("comune"), via: val("via"), regione: reg || "", cantone: cn,
         mq: x.mq, locali: val("locali"), piano: x.piano, anno: x.anno || "", anno_ristr: x.annoRistr || "", stato: x.stato, esterno: x.esterno, box: x.box, esterni: x.esterni, vista: x.vista, energia: x.energia,
@@ -197,6 +198,19 @@
       .then(function (res) { clearTimeout(to); done(res.ok); }, function () { clearTimeout(to); done(false); });
   });
 
+  // 02.12.2026: forbice mostrata nel passo 4, prima di chiedere i contatti
+  function stimaHtml(r, x) {
+    var aff = x.deal === "affitto", h = "";
+    if (r.ok) {
+      h += '<p class="eyebrow">' + (aff ? T.r_eyebrow_aff : T.r_eyebrow) + "</p>";
+      h += '<p class="vrange"><span>' + chf(r.min) + ' <span class="vdash">–</span></span><span>' + chf(r.max) + "</span>" + (aff ? "<small>" + T.al_mese_netto + "</small>" : "") + "</p>";
+      h += '<p class="vlead">' + T.r_lead.replace("{dove}", esc(x.comune) + " (" + r.regione + ")") + "</p>";
+    } else {
+      h += '<p class="eyebrow">' + T.r_eyebrow_no + "</p><p class=\"vlead\"><b>" + T.r_no_t + "</b></p>";
+      h += '<p class="vlead">' + (T["r_no_" + r.motivo] || T.r_no_regione).replace("{regione}", r.regione || "") + "</p>";
+    }
+    return h + '<details class="vcosti"><summary>' + T.d_t + "</summary><div><p>" + T.d_txt + "</p></div></details>";
+  }
   function risultato(r, x, k, inviato, righe) {
     var out = $(".vres", app), aff = x.deal === "affitto";
     steps.forEach(function (s) { s.hidden = true; });
