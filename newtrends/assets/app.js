@@ -8,9 +8,7 @@ function store(k,v){try{if(v===undefined){return JSON.parse(localStorage.getItem
 var hdr=$(".hdr");function onS(){if(hdr&&document.body.classList.contains("home")){hdr.classList.toggle("solid",window.scrollY>40)}}
 window.addEventListener("scroll",onS,{passive:true});onS();
 // drawer
-var dr=$("#drawer");$$("[data-open-drawer]").forEach(function(b){b.addEventListener("click",function(){dr.hidden=false;b.setAttribute("aria-expanded","true");var c=$("[data-close-drawer]",dr);c&&c.focus()})});
-$$("[data-close-drawer]").forEach(function(b){b.addEventListener("click",function(){dr.hidden=true;var o=$("[data-open-drawer]");o&&o.setAttribute("aria-expanded","false");o&&o.focus()})});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&dr&&!dr.hidden){dr.hidden=true}});
+/* 02.12.2026 sera: apertura e chiusura del menu in telefono.py (pannello da destra) */
 $$(".langs a").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("nt_lang",a.getAttribute("hreflang"))}catch(e){}})});
 // image fallback
 $$("img[data-fallback]").forEach(function(im){function fb(){if(im.dataset.done)return;im.dataset.done=1;im.src=im.dataset.fallback;var t=im.parentNode.querySelector(".zph");if(t)t.hidden=false}
@@ -159,8 +157,7 @@ var cf=$("#calc");if(cf){var pr=parseFloat(cf.dataset.price);var sl=$("#own");fu
  if(!rm&&!lite&&!matchMedia("(pointer: coarse)").matches){var ls=document.createElement("script");ls.src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js";ls.async=true;
   ls.onload=function(){if(!window.Lenis)return;var Ln=window.LENIS=new Lenis({lerp:.1,smoothWheel:true});(function r(t){Ln.raf(t);requestAnimationFrame(r)})(performance.now());
    document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href*='#']");if(!a)return;var u=a.getAttribute("href"),k=u.indexOf("#"),path=u.slice(0,k);if(path&&path!==location.pathname.split("/").pop())return;var el=document.getElementById(u.slice(k+1));if(!el)return;e.preventDefault();Ln.scrollTo(el,{offset:-84})})};document.head.appendChild(ls)}
- if(!rm)document.querySelectorAll(".stat b").forEach(function(b){var m=b.textContent.match(/^(\d+)([.,]\d+)?(.*)$/);if(!m)return;var sep=m[2]?m[2][0]:"",to=parseFloat(m[1]+(m[2]?"."+m[2].slice(1):"")),suf=m[3];
-  new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();var t0=null;function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1500),v=to*(1-Math.pow(1-k,3));b.textContent=(sep?v.toFixed(1).replace(".",sep):Math.round(v))+suf;if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)},{threshold:.6}).observe(b)});
+ /* 02.12.2026 sera (Emanuela «mentre i numeri cambiano la pagina glitcha»): niente conteggio animato, le cifre sono già quelle finali */
  var hb=document.querySelector(".hero-bg"),pr=document.querySelector(".sprog i"),cb=document.querySelector(".convbar"),mb=document.querySelector(".mobbar");
  var forms=[].slice.call(document.querySelectorAll("form.f,.done")),formVis=false,ticking=false;
  function upd(){ticking=false;var y=scrollY,h=document.documentElement.scrollHeight-innerHeight;if(pr)pr.style.transform="scaleX("+(h>0?Math.min(1,y/h):0)+")";
@@ -220,7 +217,7 @@ var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(apply,30)}).o
 if(mq.addEventListener)mq.addEventListener("change",apply);apply()})();
 
 /* 02.12.2026 telefono: passi di «Come vendiamo» chiusi (titolo visibile, si aprono al tocco) */
-(function(){var ph=matchMedia("(max-width:760px)").matches;var zw=document.querySelector("details.zw-in");if(zw&&!ph)zw.open=true;if(!ph)return;
+(function(){var ph=matchMedia("(max-width:760px)").matches;var zw=document.querySelector("details.zw-in");if(zw&&!ph&&!document.body.classList.contains("pg-home"))zw.open=true;if(!ph)return;
  [].slice.call(document.querySelectorAll(".cv-fase")).forEach(function(f,k){var h=f.querySelector(".cv-fh");if(!h)return;f.classList.add("acc");h.setAttribute("role","button");h.tabIndex=0;h.setAttribute("aria-expanded","false");
   function tg(){var o=f.classList.toggle("open");h.setAttribute("aria-expanded",o?"true":"false")}h.addEventListener("click",tg);h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}})});
  if(!/\/(contatti|kontakt|contact)\.html/.test(location.pathname)){var cb=document.querySelector(".cband");if(cb&&cb.querySelector(".ccard form")){document.documentElement.classList.add("cb-fold");
@@ -248,3 +245,22 @@ if(lastC==="rent")$$("a[data-search]").forEach(function(a){a.href=a.href.replace
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("dz-in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
   els.forEach(function(e){e.classList.add("dz-rv");io.observe(e)});
 }catch(e){}})();
+
+/* 02.12.2026 sera: menu del telefono che entra da destra (telefono.py) */
+(function(){var dr=document.getElementById("drawer");if(!dr)return;var ov=document.querySelector(".drawer-ov"),H=document.documentElement,on=false,opener=null,tm=0;
+var RM=window.matchMedia?matchMedia("(prefers-reduced-motion: reduce)"):{matches:false};
+function ops(){return [].slice.call(document.querySelectorAll("[data-open-drawer]"))}
+function foc(){return [].slice.call(dr.querySelectorAll('a[href],button:not([disabled]),input:not([type=hidden]),select,textarea,[tabindex]:not([tabindex="-1"])')).filter(function(e){return e.offsetWidth||e.offsetHeight||e.getClientRects().length})}
+function open(b){if(on)return;on=true;clearTimeout(tm);opener=b||ops()[0];dr.hidden=false;if(ov)ov.hidden=false;H.classList.add("drawer-on");if(window.LENIS)LENIS.stop();
+ void dr.offsetWidth;H.classList.add("drawer-in");ops().forEach(function(o){o.setAttribute("aria-expanded","true")});var c=dr.querySelector("[data-close-drawer]");if(c)c.focus({preventScroll:true})}
+function close(){if(!on)return;on=false;H.classList.remove("drawer-in");ops().forEach(function(o){o.setAttribute("aria-expanded","false")});
+ function end(){if(on)return;dr.hidden=true;if(ov)ov.hidden=true;H.classList.remove("drawer-on");if(window.LENIS)LENIS.start();if(opener&&opener.offsetParent)opener.focus({preventScroll:true})}
+ if(RM.matches)end();else tm=setTimeout(end,300)}
+ops().forEach(function(b){b.addEventListener("click",function(){open(b)})});
+[].slice.call(dr.querySelectorAll("[data-close-drawer]")).forEach(function(b){b.addEventListener("click",close)});
+if(ov)ov.addEventListener("click",close);
+addEventListener("pageshow",function(e){if(!e.persisted)return;on=false;clearTimeout(tm);dr.hidden=true;if(ov)ov.hidden=true;H.classList.remove("drawer-in","drawer-on");if(window.LENIS)LENIS.start();ops().forEach(function(o){o.setAttribute("aria-expanded","false")})});
+dr.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href*='#']");if(a&&a.pathname===location.pathname)close()});
+document.addEventListener("keydown",function(e){if(!on)return;if(e.key==="Escape"){e.preventDefault();close();return}
+ if(e.key==="Tab"){var f=foc();if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&(document.activeElement===a||!dr.contains(document.activeElement))){e.preventDefault();z.focus()}else if(!e.shiftKey&&(document.activeElement===z||!dr.contains(document.activeElement))){e.preventDefault();a.focus()}}});
+})();
