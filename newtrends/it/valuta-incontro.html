@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Com’è andato l’incontro · New Trends</title>
+<meta name="description" content="Valuta il tuo incontro nella Community Gold di New Trends e, se vuoi, lascia una recensione su Google.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0C1D44">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<style>
+/* 02.12.2026 · Pagina del QR del foglio Community Gold: valutazione dell'incontro (consulente, stelle, commento, nome/telefono facoltativi)
+   -> CRM /api/pubblico/richiesta con company «nt-feedback» (valutazione_incontro.py: nessuna lead, nessuna automazione).
+   Il pulsante Google è uguale per tutti, con qualsiasi voto (le regole di Google vietano di chiedere recensioni solo a chi è contento). */
+@font-face{font-family:"Instrument Sans";src:url(../assets/fonts/instrument-sans-latin.woff2) format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(../assets/fonts/bodoni-moda-italic-var-latin.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+:root{--band:#0C1D44;--blue:#1F4FD8;--sky:#8FB4F5;--fg:#EEF2FA;--muted:#B9C5E0;--line:#ffffff1f;--card:#ffffff0c;--card2:#ffffff16;--r:16px;
+ --serif:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;--sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:var(--band)}
+body{margin:0;min-height:100svh;background:var(--band) radial-gradient(140% 700px at 50% 0%,#18357A 0%,var(--band) 70%) no-repeat;color:var(--fg);font:400 1rem/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:10px}
+.wrap{max-width:480px;margin:0 auto;padding:28px 16px calc(32px + env(safe-area-inset-bottom,0px))}
+header{display:grid;justify-items:center;text-align:center;gap:14px}
+.logo{width:150px;height:auto}
+.kick{font-size:.74rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--sky)}
+h1{margin:0;font-size:2rem;line-height:1.08;font-weight:700;letter-spacing:-.015em}
+h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var(--sky)}
+.lead{margin:0;color:var(--muted);font-size:1rem;max-width:34ch}
+form,.done{margin-top:26px;display:grid;gap:22px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend,.lbl{display:block;font-weight:600;font-size:1.04rem;margin-bottom:10px;padding:0}
+legend small,.lbl small{font-weight:400;color:var(--muted);font-size:.88rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:10px 15px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.97rem;font-weight:600;transition:background .2s,border-color .2s}
+.chips input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--sky);outline-offset:2px}
+.more{background:none;border:0;color:var(--sky);font:600 .92rem var(--sans);padding:8px 2px;cursor:pointer}
+.stars{display:flex;gap:6px;direction:ltr}
+.stars label{position:relative;cursor:pointer}
+.stars input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.stars svg{width:46px;height:46px;display:block;pointer-events:none;fill:#ffffff22;stroke:#ffffff55;stroke-width:1;transition:fill .15s,transform .15s}
+.stars .on svg{fill:#F3C14B;stroke:#F3C14B}
+.stars input:focus-visible+svg{outline:2px solid var(--sky);outline-offset:2px;border-radius:8px}
+.stars label:active svg{transform:scale(.92)}
+.slabel{margin:8px 0 0;color:var(--muted);font-size:.92rem;min-height:1.4em}
+textarea,input[type=text],input[type=tel]{width:100%;font:400 1rem/1.4 var(--sans);color:var(--fg);background:#ffffff0f;border:1px solid #ffffff2e;border-radius:12px;padding:12px 14px}
+textarea{min-height:96px;resize:vertical}
+textarea::placeholder,input::placeholder{color:#B9C5E099}
+textarea:focus,input:focus{outline:none;border-color:var(--sky);background:#ffffff16}
+.two{display:grid;gap:10px}
+.consent{display:none;grid-template-columns:22px 1fr;gap:10px;align-items:start;font-size:.9rem;color:var(--muted);margin-top:12px}
+.consent.show{display:grid}
+.consent input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--blue)}
+.consent a{color:var(--fg);text-decoration:underline}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.send{min-height:54px;border:0;border-radius:999px;background:#fff;color:var(--band);font:700 1.05rem var(--sans);cursor:pointer;transition:transform .15s,opacity .2s}
+.send:active{transform:scale(.98)}.send[disabled]{opacity:.55;cursor:default}
+.err{margin:-8px 0 0;color:#FFC4C4;font-size:.92rem;min-height:1.2em}
+.done{text-align:center;justify-items:center;padding:22px 18px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.done h2{margin:0;font-size:1.5rem;line-height:1.15}
+.done p{margin:0;color:var(--muted)}
+.done[hidden],form[hidden]{display:none}
+.google{display:grid;grid-template-columns:48px 1fr;align-items:center;gap:14px;margin-top:26px;padding:16px;border-radius:var(--r);background:#fff;color:var(--band);box-shadow:0 18px 40px -22px #000c;transition:transform .15s}
+.google:active{transform:scale(.985)}
+.google .g{width:48px;height:48px;border-radius:12px;background:#EEF3FD;display:grid;place-items:center}
+.google b{display:block;font-size:1.08rem;line-height:1.2}
+.google small{display:block;color:#4A5878;font-size:.9rem;margin-top:2px}
+.google .st{display:inline-flex;gap:2px;margin-top:4px}.google .st svg{width:14px;height:14px;fill:#F3C14B}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.links a{display:grid;justify-items:center;gap:6px;padding:14px 6px;border-radius:var(--r);background:var(--card);border:1px solid var(--line);font-weight:600;font-size:.92rem;transition:background .2s}
+.links a:hover{background:var(--card2)}
+.links svg{width:22px;height:22px;fill:none;stroke:var(--sky);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.links .wa svg{stroke:#5BD08E}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.86rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="../assets/newtrends-logo-bianco.svg" alt="New Trends" width="150" height="20">
+    <div class="kick">Community Gold</div>
+    <h1>Com’è andato<br>l’<em>incontro</em>?</h1>
+    <p class="lead">Grazie per il tempo che ci hai dedicato. Bastano pochi secondi: il tuo parere ci aiuta a lavorare sempre meglio.</p>
+  </header>
+
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>Con chi hai parlato?</legend>
+      <div class="chips" id="cons">
+        <label><input type="radio" name="consulente" value="Riccardo Massara"><span>Riccardo Massara</span></label>
+        <label><input type="radio" name="consulente" value="Giuseppe Fanelli"><span>Giuseppe Fanelli</span></label>
+        <label><input type="radio" name="consulente" value="Yasmin Salvagno"><span>Yasmin Salvagno</span></label>
+        <label><input type="radio" name="consulente" value="Emanuela Bazzano"><span>Emanuela Bazzano</span></label>
+        <label class="x" hidden><input type="radio" name="consulente" value="Salvatore Bellomo"><span>Salvatore Bellomo</span></label>
+        <label class="x" hidden><input type="radio" name="consulente" value="Andrea Bellomo"><span>Andrea Bellomo</span></label>
+        <label class="x" hidden><input type="radio" name="consulente" value="Daniel Bellomo"><span>Daniel Bellomo</span></label>
+        <label class="x" hidden><input type="radio" name="consulente" value="Davide Zaccaria"><span>Davide Zaccaria</span></label>
+        <label class="x" hidden><input type="radio" name="consulente" value="Elena Keselman"><span>Elena Keselman</span></label>
+        <label class="x" hidden><input type="radio" name="consulente" value="Annalisa Melillo"><span>Annalisa Melillo</span></label>
+        <label class="x" hidden><input type="radio" name="consulente" value="Altra persona"><span>Altra persona</span></label>
+      </div>
+      <button type="button" class="more" id="more" aria-expanded="false">Altre persone del team</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>Come valuti l’incontro?</legend>
+      <div class="stars" id="stars">
+        <label title="1 su 5"><input type="radio" name="stelle" value="1" aria-label="1 stella su 5"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></label>
+        <label title="2 su 5"><input type="radio" name="stelle" value="2" aria-label="2 stelle su 5"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></label>
+        <label title="3 su 5"><input type="radio" name="stelle" value="3" aria-label="3 stelle su 5"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></label>
+        <label title="4 su 5"><input type="radio" name="stelle" value="4" aria-label="4 stelle su 5"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></label>
+        <label title="5 su 5"><input type="radio" name="stelle" value="5" aria-label="5 stelle su 5"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></label>
+      </div>
+      <p class="slabel" id="slabel" aria-live="polite"></p>
+    </fieldset>
+
+    <div>
+      <label class="lbl" for="commento">Vuoi dirci qualcosa? <small>(facoltativo)</small></label>
+      <textarea id="commento" name="commento" maxlength="1000" placeholder="Cosa ti è piaciuto, cosa possiamo fare meglio"></textarea>
+    </div>
+
+    <div>
+      <span class="lbl">Nome e telefono <small>(facoltativi, solo se vuoi che ti richiamiamo)</small></span>
+      <div class="two">
+        <input type="text" id="nome" name="nome" maxlength="120" autocomplete="name" placeholder="Nome e cognome" aria-label="Nome e cognome">
+        <input type="tel" id="telefono" name="telefono" maxlength="40" autocomplete="tel" inputmode="tel" placeholder="Telefono" aria-label="Telefono">
+      </div>
+      <label class="consent" id="consentBox"><input type="checkbox" id="consent"><span>Va bene che New Trends usi nome e telefono per ricontattarmi su questa valutazione. <a href="privacy.html">Privacy</a></span></label>
+    </div>
+    <div class="hp" aria-hidden="true"><input type="text" name="website" id="website" tabindex="-1" autocomplete="off"></div>
+
+    <button class="send" type="submit" id="send">Invia la valutazione</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <div class="done" id="done" hidden tabindex="-1">
+    <h2>Grazie, <em>davvero</em></h2>
+    <p>Abbiamo ricevuto la tua valutazione. Se ti va, racconta la tua esperienza anche su Google: aiuta altre persone a conoscerci.</p>
+  </div>
+
+  <a class="google" id="google" href="https://g.page/r/CS0DEhgR64jXEAE/review" target="_blank" rel="noopener">
+    <span class="g"><svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.8-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.4 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg></span>
+    <span><b>Lascia una recensione su Google</b><small>Bastano un paio di minuti e ci aiuti molto.</small></span>
+  </a>
+
+  <nav class="links" aria-label="Contatti">
+    <a class="wa" href="https://wa.me/41768232203" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.3z"/><path d="M9 8.6c.3 2.9 2.6 5.3 5.6 5.8l1-1.3 2 .9-.4 1.7c-4.2.3-8.3-3.6-8-7.9l1.6-.4.9 2z"/></svg>WhatsApp</a>
+    <a href="tel:+41919210031"><svg viewBox="0 0 24 24"><path d="M5 3.5h3.5l1.6 4.3-2.2 1.4a11 11 0 0 0 6.9 6.9l1.4-2.2 4.3 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.5 16.5 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5z"/></svg>Telefono</a>
+    <a href="index.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg>Sito</a>
+  </nav>
+
+  <footer>New Trends SA · Via Pretorio 11 · 6900 Lugano · dal 1991</footer>
+</div>
+
+<script>
+(function () {
+  var ENDPOINT = "https://crm-newtrends.179-237-67-3.sslip.io/api/pubblico/richiesta";
+  var f = document.getElementById("f"), err = document.getElementById("err"), send = document.getElementById("send");
+  var src = (new URLSearchParams(location.search).get("src") || "diretto").replace(/[^a-z0-9-]/gi, "").slice(0, 40) || "diretto";
+  var LABEL = ["", "Non è andato bene", "Così così", "Bene", "Molto bene", "Benissimo"];
+
+  document.getElementById("more").addEventListener("click", function () {
+    [].forEach.call(document.querySelectorAll("#cons .x"), function (l) { l.hidden = false; });
+    this.hidden = true; this.setAttribute("aria-expanded", "true");
+  });
+
+  var stars = [].slice.call(document.querySelectorAll("#stars label"));
+  function paint(n) { stars.forEach(function (l, i) { l.classList.toggle("on", i < n); }); }
+  stars.forEach(function (l, i) {
+    l.querySelector("input").addEventListener("change", function () { paint(i + 1); document.getElementById("slabel").textContent = LABEL[i + 1]; err.textContent = ""; });
+  });
+
+  var nome = document.getElementById("nome"), tel = document.getElementById("telefono"), box = document.getElementById("consentBox"), consent = document.getElementById("consent");
+  function personal() { var p = !!(nome.value.trim() || tel.value.trim()); box.classList.toggle("show", p); return p; }
+  nome.addEventListener("input", personal); tel.addEventListener("input", personal);
+
+  function val(name) { var x = f.querySelector('input[name="' + name + '"]:checked'); return x ? x.value : ""; }
+
+  function finito() {
+    f.hidden = true;
+    var d = document.getElementById("done"); d.hidden = false; d.focus();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  f.addEventListener("submit", function (e) {
+    e.preventDefault(); err.textContent = "";
+    var stelle = val("stelle");
+    if (!stelle) { err.textContent = "Scegli da 1 a 5 stelle."; return; }
+    var p = personal();
+    if (p && !consent.checked) { err.textContent = "Per lasciarci nome e telefono serve il tuo ok qui sopra (oppure lasciali vuoti)."; return; }
+    var payload = { company: "nt-feedback", kind: "Valutazione incontro", stelle: Number(stelle), consulente: val("consulente"),
+      commento: document.getElementById("commento").value.trim().slice(0, 1000),
+      nome: p ? nome.value.trim().slice(0, 120) : "", telefono: p ? tel.value.trim().slice(0, 40) : "",
+      consent: p ? consent.checked : false, src: src, website: document.getElementById("website").value };
+    send.disabled = true; send.textContent = "Invio in corso";
+    var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 12000);
+    fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), signal: ctl ? ctl.signal : undefined })
+      .then(function (res) { clearTimeout(to); return res.ok; }, function () { clearTimeout(to); return false; })
+      .then(function (ok) {
+        if (ok) return finito();
+        send.disabled = false; send.textContent = "Invia la valutazione";
+        err.innerHTML = 'Non siamo riusciti a inviare la valutazione. Riprova tra poco, oppure scrivici su <a href="https://wa.me/41768232203" style="color:#fff;text-decoration:underline">WhatsApp</a>.';
+      });
+  });
+})();
+</script>
+</body>
+</html>
