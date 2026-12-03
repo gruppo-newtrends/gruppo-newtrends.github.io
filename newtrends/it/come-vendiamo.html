@@ -149,6 +149,181 @@ html body .cv .cw-hero .hero-sub{font-size:1.125rem!important;line-height:1.55;c
  .cv .cw-ref .cw-rev{margin-top:28px}
  .cv .cw-faq{max-width:800px;margin:40px auto 0}
 }
+/* 03.12.2026 · «La strategia di marketing» (Emanuela: la domanda del proprietario «Qual è la vostra strategia di marketing?»).
+   Sera (Emanuela: «non abbastanza dettagliata, voglio le immagini vere»): racconto in 4 tappe con esempi veri (foto, render, video, planimetria,
+   dossier dei nostri immobili), schermi di telefono disegnati da noi (anteprima Gold, portale generico, social, nostro sito) e bilancio d'esempio
+   senza cifre. Telefono: testo poi immagini; computer: due colonne alternate. Cifre ed etichette sempre in Instrument Sans dritto. */
+.cv .mk{background:var(--band);color:#fff;padding:64px 0 72px;margin-top:64px;font-variant-numeric:lining-nums}
+.cv .mk+.cw-sec.alt{margin-top:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cv .mk{border-block:1px solid #24304A}}
+:root[data-theme="dark"] .cv .mk{border-block:1px solid #24304A}
+.cv .mk .eyebrow{color:var(--sky)}
+html body .cv .mk h2{color:#fff;max-width:18ch}
+html body .cv .mk h2 em{color:var(--sky)}
+.cv .mk-lead{margin:14px 0 0;font-size:1.125rem;line-height:1.55;color:#DCE8FF;max-width:40ch}
+.cv .mk-bar{position:relative;display:flex;height:44px;margin:32px 0 0;border-radius:12px;overflow:visible}
+.cv .mk-seg{display:flex;align-items:center;padding:0 12px;font-weight:700;font-size:.9375rem;line-height:1.1;white-space:nowrap;overflow:hidden}
+.cv .mk-seg.g{flex:0 0 44.44%;background:var(--sky);color:#0C1D44;border-radius:12px 0 0 12px}
+.cv .mk-seg.b{flex:1 1 auto;background:#1F4FD8;color:#fff;border-radius:0 12px 12px 0;border-left:2px solid var(--band)}
+.cv .mk-pin{position:absolute;right:-2px;top:-8px;bottom:-8px;width:4px;border-radius:2px;background:#fff}
+.cv .mk-ax{position:relative;height:22px;margin-top:10px;font-size:.875rem;font-weight:700;color:#DCE8FF;font-variant-numeric:lining-nums tabular-nums}
+.cv .mk-ax span{position:absolute;top:0;left:0}
+.cv .mk-ax .m{left:44.44%;transform:translateX(4px)}
+.cv .mk-ax .e{left:auto;right:0}
+/* le 4 tappe */
+.cv .mk-st{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:56px}
+.cv .mk-s{display:grid;gap:24px;align-items:start}
+.cv .mk-d{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:4px 14px 4px 4px;border-radius:999px;background:#ffffff1f;color:#fff;font-weight:700;font-size:.9375rem;letter-spacing:.01em;font-variant-numeric:lining-nums}
+.cv .mk-d i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ffffff26;font-size:.875rem}
+.cv .mk-s.g .mk-d{background:var(--sky);color:#0C1D44}
+.cv .mk-s.g .mk-d i{background:#0C1D441f}
+.cv .mk-s.b .mk-d{background:#1F4FD8}
+html body .cv .mk-s h3{color:#fff;font-family:var(--f-body);font-style:normal;font-weight:700;font-size:1.625rem;line-height:1.2;margin:14px 0 8px;letter-spacing:-.015em}
+.cv .mk-tx>p{margin:0 0 4px;color:#DCE8FF;font-size:1.0625rem;line-height:1.55;max-width:46ch}
+.cv .mk-l{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:12px}
+.cv .mk-l li{display:flex;gap:12px;align-items:flex-start;font-size:1.0625rem;line-height:1.45;color:#fff}
+.cv .mk-l .cw-ico{margin-top:1px;color:var(--sky);width:22px;height:22px}
+.cv .mk-l a{color:var(--sky);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.cv .mk-note{margin:12px 0 0;font-size:.9375rem;line-height:1.5;color:#B9C8E6}
+.cv .mk-tag{position:absolute;z-index:2;top:10px;right:10px;padding:5px 10px;border-radius:999px;background:#0C1D44d9;color:#fff;font:700 .8125rem/1 var(--f-body);letter-spacing:.02em;font-style:normal}
+/* tappa 1: il kit con esempi veri */
+.cv .mk-kit{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0}
+.cv .mk-k{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.cv .mk-k .im{position:relative;overflow:hidden;border-radius:14px;background:#ffffff14;aspect-ratio:4/5}
+.cv .mk-k .im>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cv .mk-k.dz .im>img{object-position:top}
+.cv .mk-k.w{grid-column:span 2}
+.cv .mk-k.w .im{aspect-ratio:16/10}
+.cv .mk-k.pl .im{background:#fff}
+.cv .mk-k.pl .im>img{object-fit:contain;padding:8px}
+.cv .mk-k figcaption{font-size:.9375rem;font-weight:700;line-height:1.3;color:#fff;display:flex;align-items:center;gap:8px}
+.cv .mk-k figcaption .cw-ico{width:18px;height:18px;color:var(--sky)}
+.cv .mk-play{position:absolute;z-index:2;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#ffffffe6;box-shadow:0 6px 20px #0c1d4466;display:grid;place-items:center}
+.cv .mk-play svg{width:22px;height:22px;fill:#0C1D44;margin-left:3px}
+/* cartello disegnato da noi (illustrazione, non foto) */
+.cv .mk-sign{position:absolute;inset:0;background:linear-gradient(180deg,#CFE0FA 0%,#E9F1FC 62%,#9DBB86 62%,#86A870 100%);display:grid;place-items:center}
+.cv .mk-sign .post{position:absolute;bottom:0;left:50%;width:8px;height:44%;margin-left:-4px;background:#5F6B7E;border-radius:2px}
+.cv .mk-sign .pan{position:relative;container-type:inline-size;width:min(62%,260px);aspect-ratio:3/2;border-radius:8px;background:linear-gradient(135deg,#1F4FD8 0%,#0C1D44 70%);box-shadow:0 10px 24px #0c1d4459;padding:8% 9%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;margin-bottom:8%}
+.cv .mk-sign .pan img{display:block;width:48%;height:auto}
+.cv .mk-sign .pan b{color:#fff;font:700 13cqi/1 var(--f-body);letter-spacing:-.02em;font-style:normal}
+.cv .mk-sign .pan span{align-self:flex-start;background:#fff;color:#0C1D44;border-radius:999px;padding:4px 10px;font:700 max(11px,6.5cqi)/1.2 var(--f-body);font-variant-numeric:lining-nums;white-space:nowrap}
+/* schermi di telefono (disegnati da noi, esempi) */
+.cv .mk-ph{position:relative;margin:0 auto;width:100%;max-width:260px;border-radius:32px;background:#05091A;padding:8px;border:1px solid #ffffff2e;box-shadow:0 18px 40px #00000059}
+.cv .mk-ph::before{content:"";position:absolute;z-index:3;top:14px;left:50%;width:64px;height:16px;margin-left:-32px;border-radius:999px;background:#05091A}
+.cv .mk-sc{position:relative;border-radius:25px;overflow:hidden;background:#fff;color:#0C1D44;aspect-ratio:9/18.5;display:flex;flex-direction:column;font-family:var(--f-body);font-style:normal}
+.cv .mk-sc>*{flex-shrink:0}
+.cv .mk-sc img{display:block;width:100%;height:auto}
+.cv .mk-bub img,.cv .mk-pt-c img{aspect-ratio:16/9;object-fit:cover}
+.cv .mk-sc .mk-tag{top:auto;bottom:10px;right:10px;background:#1F4FD8}
+.cv .mk-sc.shot{padding-top:24px;border-bottom:0}
+.cv .mk-sc.shot img{flex:1;min-height:0;height:100%;object-fit:cover;object-position:top;border-top:1px solid #E2E8F2}
+.cv .mk-cap{margin:12px 0 0;text-align:center;font-size:.9375rem;font-weight:700;color:#fff;line-height:1.35}
+.cv .mk-cap small{display:block;font-weight:500;color:#B9C8E6;font-size:.875rem}
+/* chat anteprima Gold */
+.cv .mk-chat-h{display:flex;align-items:center;gap:8px;padding:34px 12px 10px;background:#0C1D44;color:#fff}
+.cv .mk-av{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sky);display:grid;place-items:center}
+.cv .mk-av svg{width:16px;height:16px;fill:none;stroke:#0C1D44;stroke-width:2}
+.cv .mk-chat-h b{display:block;font-size:.8125rem;line-height:1.2}
+.cv .mk-chat-h small{display:block;font-size:.6875rem;color:#B9C8E6;line-height:1.2}
+.cv .g2 .mk-sc{aspect-ratio:9/16}
+.cv .mk-chat{flex:1 1 auto;min-height:0;overflow:hidden;background:#E9EEF6;padding:12px 10px;display:flex;flex-direction:column;gap:8px}
+.cv .mk-bub{background:#fff;border-radius:4px 14px 14px 14px;overflow:hidden;box-shadow:0 1px 2px #0c1d441f;max-width:92%}
+.cv .mk-bub .t{padding:8px 10px 10px;font-size:.75rem;line-height:1.35}
+.cv .mk-bub .t b{display:block;color:#1F4FD8;font-size:.75rem;margin-bottom:2px}
+.cv .mk-bub .t strong{display:block;font-size:.875rem;color:#0C1D44}
+.cv .mk-pill{display:flex;flex-wrap:wrap;gap:5px;padding:0 10px 10px}
+.cv .mk-pill span{border:1px solid #1F4FD8;color:#1F4FD8;border-radius:999px;padding:4px 8px;font-size:.6875rem;font-weight:700}
+.cv .mk-bub.me{align-self:flex-end;background:#DCE8FF;border-radius:14px 4px 14px 14px;padding:8px 10px;font-size:.75rem;line-height:1.35}
+/* open house 3-5 persone */
+.cv .mk-oh{margin-top:20px;border-radius:16px;background:#ffffff12;border:1px solid #ffffff2e;padding:18px}
+.cv .mk-oh b{display:block;font-size:1.0625rem;color:#fff}
+.cv .mk-ppl{display:flex;gap:8px;margin:12px 0 10px}
+.cv .mk-ppl span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--sky)}
+.cv .mk-ppl span.o{background:transparent;border:2px dashed #8FB4F5}
+.cv .mk-ppl svg{width:22px;height:22px;fill:none;stroke:#0C1D44;stroke-width:1.9;stroke-linecap:round}
+.cv .mk-ppl span.o svg{stroke:#8FB4F5}
+.cv .mk-oh p{margin:0;font-size:.9375rem;line-height:1.5;color:#DCE8FF}
+/* tappa 3: tre schermi */
+.cv .mk-trio{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px}
+.cv .mk-trio>div:last-child{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+.cv .mk-trio>div:last-child .mk-cap{text-align:left;margin:0}
+/* portale generico (nessun nome né logo) */
+.cv .mk-pt-h{padding:30px 10px 8px;background:#F4F7FC;border-bottom:1px solid #E2E8F2}
+.cv .mk-pt-h i{display:block;height:24px;border-radius:999px;background:#fff;border:1px solid #CAD4E3;font:600 .625rem/22px var(--f-body);font-style:normal;color:#5B6680;padding-left:10px;white-space:nowrap;overflow:hidden}
+.cv .mk-pt-c{margin:8px;border-radius:10px;overflow:hidden;border:1px solid #E2E8F2}
+.cv .mk-pt-c .t{padding:6px 8px 8px;font-size:.625rem;line-height:1.35;color:#5B6680}
+.cv .mk-pt-c .t strong{display:block;font-size:.75rem;color:#0C1D44}
+.cv .mk-sk{margin:0 8px 8px;border-radius:10px;border:1px solid #E2E8F2;padding:8px;display:grid;gap:6px}
+.cv .mk-sk i{display:block;height:8px;border-radius:4px;background:#E6EBF3}
+.cv .mk-sk i:first-child{height:44px}
+.cv .mk-sk i:last-child{width:60%}
+/* post social generico */
+.cv .mk-ig-h{display:flex;align-items:center;gap:6px;padding:30px 8px 6px}
+.cv .mk-ig-h .mk-av{width:22px;height:22px;background:#0C1D44}
+.cv .mk-ig-h .mk-av svg{width:12px;height:12px;stroke:#fff}
+.cv .mk-ig-h b{font-size:.6875rem;line-height:1.1;display:block}
+.cv .mk-ig-h small{font-size:.5625rem;color:#5B6680;display:block}
+.cv .mk-sc>.mk-ig-m{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
+.cv .mk-ig-m img{position:absolute;inset:0;height:100%;object-fit:cover}
+.cv .mk-ig-m .mk-play{width:40px;height:40px;margin:-20px 0 0 -20px}
+.cv .mk-ig-m .mk-play svg{width:16px;height:16px}
+.cv .mk-ig-f{display:flex;gap:10px;padding:7px 8px 10px}
+.cv .mk-ig-f svg{width:16px;height:16px;fill:none;stroke:#0C1D44;stroke-width:1.8;stroke-linejoin:round}
+/* tappa 4: bilancio d'esempio (solo le voci, nessuna cifra) */
+.cv .mk-rep{position:relative;border-radius:18px;background:#fff;color:#0C1D44;padding:22px 20px 20px;box-shadow:0 18px 40px #00000040}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cv .mk-rep{background:#121B30;color:#E7ECF6}}
+:root[data-theme="dark"] .cv .mk-rep{background:#121B30;color:#E7ECF6}
+.cv .mk-rep .mk-tag{background:#1F4FD8}
+html body .cv .mk-rep h4{margin:0 64px 4px 0;font:700 1.25rem/1.25 var(--f-body);font-style:normal;color:inherit}
+.cv .mk-rep>p{margin:0;font-size:.9375rem;line-height:1.5;opacity:.8}
+.cv .mk-rep ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.cv .mk-rep li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:#F4F7FC;font-weight:700;font-size:1rem;line-height:1.3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cv .mk-rep li{background:#0B1222}}
+:root[data-theme="dark"] .cv .mk-rep li{background:#0B1222}
+.cv .mk-rep li .cw-ico{width:22px;height:22px;color:#1F4FD8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cv .mk-rep li .cw-ico{color:#8FB4F5}}
+:root[data-theme="dark"] .cv .mk-rep li .cw-ico{color:#8FB4F5}
+.cv .mk-rep li i{display:block;width:64px;height:10px;border-radius:5px;background:repeating-linear-gradient(90deg,#CAD4E3 0 10px,transparent 10px 14px)}
+.cv .mk-rep li em{font-style:normal;font-weight:600;font-size:.875rem;color:#1A3FB0;white-space:nowrap}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cv .mk-rep li em{color:#B9D0FA}:root:not([data-theme="light"]) .cv .mk-rep li i{background:repeating-linear-gradient(90deg,#3A4762 0 10px,transparent 10px 14px)}}
+:root[data-theme="dark"] .cv .mk-rep li em{color:#B9D0FA}
+:root[data-theme="dark"] .cv .mk-rep li i{background:repeating-linear-gradient(90deg,#3A4762 0 10px,transparent 10px 14px)}
+.cv .mk-rep .sep{margin-top:6px}
+.cv .mk-rep small{display:block;margin-top:14px;font-size:.875rem;line-height:1.45;opacity:.75}
+@media (max-width:380px){.cv .mk-rep li{grid-template-columns:auto 1fr}.cv .mk-rep li>:last-child{grid-column:2}}
+@media (min-width:700px) and (max-width:979px){.cv .mk-trio{grid-template-columns:repeat(3,1fr)}.cv .mk-trio>div:last-child{grid-column:auto;display:block}.cv .mk-trio>div:last-child .mk-cap{text-align:center;margin-top:12px}}
+@media (min-width:980px){
+ .cv .mk{padding:104px 0 112px;margin-top:112px}
+ .cv .mk>.wrap>.eyebrow{display:flex;width:fit-content;margin-inline:auto}
+ html body .cv .mk>.wrap>h2{text-align:center;margin-inline:auto;max-width:none}
+ .cv .mk-lead{text-align:center;margin-inline:auto;font-size:1.25rem}
+ .cv .mk-bar{margin-top:48px;height:52px}
+ .cv .mk-seg{font-size:1.0625rem;padding:0 18px}
+ .cv .mk-st{margin-top:72px;gap:96px}
+ .cv .mk-s{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:center}
+ .cv .mk-s:nth-child(even){grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+ .cv .mk-s:nth-child(even) .mk-tx{order:2}
+ .cv .mk-rep{max-width:600px;margin-left:auto}
+ html body .cv .mk-s h3{font-size:2rem}
+ .cv .mk-tx>p,.cv .mk-l li{font-size:1.0625rem}
+ .cv .mk-kit{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,auto);gap:16px}
+ .cv .mk-k.w.f{grid-column:1 / span 2;grid-row:1 / span 2}
+ .cv .mk-k.w.f .im{aspect-ratio:auto;flex:1;min-height:0}
+ .cv .mk-k.w.s{grid-column:auto}
+ .cv .mk-k.w.s .im{aspect-ratio:4/5}
+ .cv .mk-vis.g2{display:grid;grid-template-columns:280px minmax(0,1fr);gap:48px;align-items:center}
+ .cv .mk-vis.g2 .mk-ph{max-width:280px}
+ .cv .mk-oh{margin-top:0}
+ .cv .mk-s:first-child .mk-tx{align-self:start;padding-top:24px}
+ .cv .mk-k.w.s .pan{width:84%}
+ .cv .mk-trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+ .cv .mk-trio>div:last-child{grid-column:auto;display:block}
+ .cv .mk-trio>div:last-child .mk-cap{text-align:center;margin-top:12px}
+ .cv .mk-rep{padding:32px 32px 28px}
+ html body .cv .mk-rep h4{font-size:1.5rem}
+ .cv .mk-rep li{padding:14px 18px;font-size:1.0625rem}
+ .cv .mk-rep li i{width:110px}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "RealEstateAgent", "@id": "https://www.new-trends.ch/#org", "name": "New Trends SA", "alternateName": "NEW TRENDS", "url": "https://www.new-trends.ch/it/", "logo": "https://gruppo-newtrends.github.io/newtrends/assets/og/newtrends-logo.png", "image": "https://gruppo-newtrends.github.io/newtrends/assets/og/og-newtrends.jpg", "telephone": "+41 91 921 00 31", "email": "info@new-trends.ch", "foundingDate": "1991", "address": {"@type": "PostalAddress", "streetAddress": "Via Pretorio 11", "postalCode": "6900", "addressLocality": "Lugano", "addressRegion": "TI", "addressCountry": "CH"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Ticino"}, {"@type": "Place", "name": "Lugano"}, {"@type": "Place", "name": "Collina d'Oro e Lugano Sud"}, {"@type": "Place", "name": "Malcantone e Vedeggio"}, {"@type": "Place", "name": "Mendrisiotto"}, {"@type": "Place", "name": "Locarnese e Lago Maggiore"}, {"@type": "Place", "name": "Bellinzonese"}], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:30", "closes": "18:30"}], "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "85", "bestRating": "5"}, "sameAs": ["https://www.instagram.com/newtrendslugano/", "https://www.facebook.com/newtrendslugano/", "https://ch.linkedin.com/company/newtrendslugano", "https://www.youtube.com/@Newtrendslugano"], "parentOrganization": {"@type": "Organization", "name": "Trends Holding SA"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.new-trends.ch/it/"}, {"@type": "ListItem", "position": 2, "name": "Vendere", "item": "https://www.new-trends.ch/it/vendere-casa.html"}, {"@type": "ListItem", "position": 3, "name": "Come vendiamo", "item": "https://www.new-trends.ch/it/come-vendiamo.html"}]}</script>
 </head>
@@ -174,7 +349,30 @@ html body .cv .cw-hero .hero-sub{font-size:1.125rem!important;line-height:1.55;c
 
 <section class="cw-sec" id="percorso" aria-labelledby="h-percorso"><div class="wrap">
 <p class="eyebrow">Il percorso</p><h2 id="h-percorso">Quattro fasi, <em>un solo referente.</em></h2>
-<ol class="cw-tl"><li id="fase-1" data-a><span class="cw-n" aria-hidden="true">1</span><small>Fase 1</small><h3>Conoscersi</h3><p>Ci scrivi o ci chiami, poi ci incontriamo nel nostro ufficio in Via&nbsp;Pretorio&nbsp;11.</p><ul class="cw-steps" aria-label="Passi della fase 1"><li><span class="k" aria-hidden="true">1</span><span><span class="sr-only">Passo 1: </span>Primo contatto</span></li><li><span class="k" aria-hidden="true">2</span><span><span class="sr-only">Passo 2: </span>Incontro in ufficio</span></li></ul></li><li id="fase-2" data-a><span class="cw-n" aria-hidden="true">2</span><small>Fase 2</small><h3>Valutare e affidare</h3><p>Visitiamo la casa e ti diamo un prezzo scritto, basato sulle vendite reali in zona.</p><ul class="cw-steps" aria-label="Passi della fase 2"><li><span class="k" aria-hidden="true">3</span><span><span class="sr-only">Passo 3: </span>Sopralluogo e prezzo</span></li><li><span class="k" aria-hidden="true">4</span><span><span class="sr-only">Passo 4: </span>Incarico, un solo referente</span></li></ul></li><li id="fase-3" data-a><span class="cw-n" aria-hidden="true">3</span><small>Fase 3</small><h3>Preparare e proporre</h3><p>Foto e video curati. Per 45 giorni la casa va solo alla Community Gold, poi online.</p><ul class="cw-steps" aria-label="Passi della fase 3"><li><span class="k" aria-hidden="true">5</span><span><span class="sr-only">Passo 5: </span>Foto, video e dossier</span></li><li class="g"><span class="k" aria-hidden="true">6</span><span><span class="sr-only">Passo 6: </span>Giorni 1–45: Community Gold</span></li><li><span class="k" aria-hidden="true">7</span><span><span class="sr-only">Passo 7: </span>Dal giorno 46: portali e social</span></li></ul></li><li id="fase-4" data-a><span class="cw-n" aria-hidden="true">4</span><small>Fase 4</small><h3>Vendere</h3><p>Visitano solo acquirenti già incontrati in ufficio. Ti aggiorniamo fino al notaio.</p><ul class="cw-steps" aria-label="Passi della fase 4"><li class="g"><span class="k" aria-hidden="true">8</span><span><span class="sr-only">Passo 8: </span>Visite solo Community Gold</span></li><li><span class="k" aria-hidden="true">9</span><span><span class="sr-only">Passo 9: </span>Aggiornamenti</span></li><li><span class="k" aria-hidden="true">10</span><span><span class="sr-only">Passo 10: </span>Offerta e notaio</span></li></ul></li></ol>
+<ol class="cw-tl"><li id="fase-1" data-a><span class="cw-n" aria-hidden="true">1</span><small>Fase 1</small><h3>Conoscersi</h3><p>Ci scrivi o ci chiami, poi ci incontriamo nel nostro ufficio in Via&nbsp;Pretorio&nbsp;11.</p><ul class="cw-steps" aria-label="Passi della fase 1"><li><span class="k" aria-hidden="true">1</span><span><span class="sr-only">Passo 1: </span>Primo contatto</span></li><li><span class="k" aria-hidden="true">2</span><span><span class="sr-only">Passo 2: </span>Incontro in ufficio</span></li></ul></li><li id="fase-2" data-a><span class="cw-n" aria-hidden="true">2</span><small>Fase 2</small><h3>Valutare e affidare</h3><p>Visitiamo la casa e ti diamo un prezzo scritto, basato sulle vendite reali in zona.</p><ul class="cw-steps" aria-label="Passi della fase 2"><li><span class="k" aria-hidden="true">3</span><span><span class="sr-only">Passo 3: </span>Sopralluogo e prezzo</span></li><li><span class="k" aria-hidden="true">4</span><span><span class="sr-only">Passo 4: </span>Incarico, un solo referente</span></li></ul></li><li id="fase-3" data-a><span class="cw-n" aria-hidden="true">3</span><small>Fase 3</small><h3>Preparare e proporre</h3><p>Foto, video e 3D curati. Per 20 giorni la casa va solo alla Community Gold, poi online.</p><ul class="cw-steps" aria-label="Passi della fase 3"><li><span class="k" aria-hidden="true">5</span><span><span class="sr-only">Passo 5: </span>Foto, video, 3D e dossier</span></li><li class="g"><span class="k" aria-hidden="true">6</span><span><span class="sr-only">Passo 6: </span>Giorni 1–20: Community Gold</span></li><li><span class="k" aria-hidden="true">7</span><span><span class="sr-only">Passo 7: </span>Dal giorno 21: portali e social</span></li></ul></li><li id="fase-4" data-a><span class="cw-n" aria-hidden="true">4</span><small>Fase 4</small><h3>Vendere</h3><p>Visitano solo acquirenti già incontrati in ufficio. Al giorno 45 facciamo il bilancio con te.</p><ul class="cw-steps" aria-label="Passi della fase 4"><li class="g"><span class="k" aria-hidden="true">8</span><span><span class="sr-only">Passo 8: </span>Visite solo Community Gold</span></li><li><span class="k" aria-hidden="true">9</span><span><span class="sr-only">Passo 9: </span>Giorno 45: bilancio e strategia</span></li><li><span class="k" aria-hidden="true">10</span><span><span class="sr-only">Passo 10: </span>Offerta e notaio</span></li></ul></li></ol>
+</div></section>
+
+<section class="cw-sec mk" id="marketing" aria-labelledby="h-mk"><div class="wrap">
+<p class="eyebrow">La strategia di marketing</p><h2 id="h-mk">Prima i clienti Gold, <em>poi tutto il mercato.</em></h2>
+<p class="mk-lead">Ecco cosa facciamo per la tua casa, giorno per giorno.</p>
+<div class="mk-bar" role="img" aria-label="Giorni 1–20 solo Community Gold, dal giorno 21 portali e social, al giorno 45 il bilancio"><div class="mk-seg g"><span>Community Gold</span></div><div class="mk-seg b"><span>Portali e social</span></div><i class="mk-pin" aria-hidden="true"></i></div>
+<div class="mk-ax" aria-hidden="true"><span>Giorno 1</span><span class="m">21</span><span class="e">45</span></div>
+<ol class="mk-st"><li class="mk-s" data-a><div class="mk-tx"><span class="mk-d"><i aria-hidden="true">1</i>Prima di partire</span><h3>La casa pronta per farsi notare.</h3><ul class="mk-l" aria-label="La casa pronta per farsi notare"><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Servizio fotografico professionale</span></li><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Video dell'immobile</span></li><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Render 3D e home staging virtuale, quando servono (<a href="#foto">guarda il prima e dopo</a>)</span></li><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 12h7v8M11 4v5M15 12h5"/></svg><span>Planimetrie chiare</span></li><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span>Dossier digitale e brochure</span></li><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h13v8H6"/><path d="M9 9h7"/></svg><span>Cartello «In vendita» sulla casa, se sei d'accordo</span></li></ul></div><div class="mk-vis"><div class="mk-kit"><figure class="mk-k w f"><div class="im"><img src="../assets/come-vendiamo/hero-agno-1681-800.webp" srcset="../assets/come-vendiamo/mk-foto-agno-480.webp 480w, ../assets/come-vendiamo/hero-agno-1681-800.webp 800w, ../assets/come-vendiamo/hero-agno-1681.webp 1200w" sizes="(min-width:980px) 460px, calc(100vw - 32px)" alt="Foto professionale: la terrazza vetrata di un appartamento che vendiamo ad Agno" width="800" height="450" loading="lazy" decoding="async"></div><figcaption><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Servizio fotografico</figcaption></figure><figure class="mk-k"><div class="im"><img src="../assets/come-vendiamo/mk-render-600.webp" srcset="../assets/come-vendiamo/mk-render-600.webp 600w, ../assets/come-vendiamo/render-soggiorno.webp 1200w" sizes="(min-width:980px) 230px, 45vw" alt="Render 3D di un soggiorno arredato, da un nostro progetto" width="600" height="338" loading="lazy" decoding="async"></div><figcaption><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>Render 3D</figcaption></figure><figure class="mk-k"><div class="im"><img src="../assets/come-vendiamo/mk-video-agno-400.webp" srcset="../assets/come-vendiamo/mk-video-agno-400.webp 400w, ../assets/come-vendiamo/mk-video-agno-800.webp 800w" sizes="(min-width:980px) 230px, 45vw" alt="Fotogramma del video dell'appartamento ad Agno: zona pranzo e cucina" width="400" height="500" loading="lazy" decoding="async"><span class="mk-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></div><figcaption><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Video (fotogramma)</figcaption></figure><figure class="mk-k pl"><div class="im"><img src="../assets/come-vendiamo/mk-pianta-400.webp" srcset="../assets/come-vendiamo/mk-pianta-400.webp 400w, ../assets/come-vendiamo/mk-pianta-800.webp 800w" sizes="(min-width:980px) 230px, 45vw" alt="Planimetria chiara di un appartamento: cucina, soggiorno, camera, due bagni e terrazza" width="400" height="372" loading="lazy" decoding="async"></div><figcaption><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 12h7v8M11 4v5M15 12h5"/></svg>Planimetria</figcaption></figure><figure class="mk-k dz"><div class="im"><img src="../assets/come-vendiamo/mk-dossier-agno-400.webp" srcset="../assets/come-vendiamo/mk-dossier-agno-400.webp 400w, ../assets/come-vendiamo/mk-dossier-agno-800.webp 800w" sizes="(min-width:980px) 230px, 45vw" alt="Copertina del dossier dell'appartamento ad Agno" width="400" height="560" loading="lazy" decoding="async"></div><figcaption><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Dossier e brochure</figcaption></figure><figure class="mk-k w s"><div class="im"><div class="mk-sign" role="img" aria-label="Illustrazione del cartello «In vendita» di New Trends con il numero di telefono"><i class="post"></i><div class="pan"><img src="../assets/newtrends-logo-bianco.svg" alt="" width="120" height="20"><b>In vendita</b><span>091 921 00 31</span></div></div><span class="mk-tag">Illustrazione</span></div><figcaption><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 5h13v8H6"/><path d="M9 9h7"/></svg>Cartello «In vendita», se sei d'accordo</figcaption></figure></div><p class="mk-note">Esempi veri dai nostri immobili e progetti. Il cartello è un'illustrazione.</p></div></li><li class="mk-s g" data-a><div class="mk-tx"><span class="mk-d"><i aria-hidden="true">2</i>Giorni 1–20</span><h3>Solo Community Gold.</h3><p>La tua casa va in anteprima ai nostri acquirenti Gold: persone già incontrate in ufficio, con budget e finanziamento verificati.</p><ul class="mk-l" aria-label="Solo Community Gold"><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg><span>Anteprima riservata agli acquirenti Gold adatti alla tua casa</span></li><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.7 5 5.8"/></svg><span>Piccoli open house riservati, da 3 a massimo 5 interessati Gold</span></li></ul></div><div class="mk-vis g2"><div><div class="mk-ph"><div class="mk-sc" role="img" aria-label="Esempio di messaggio: nuovo immobile in anteprima per la Community Gold">
+<div class="mk-chat-h" aria-hidden="true"><span class="mk-av"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg></span><span><b>New Trends</b><small>Community Gold</small></span></div>
+<div class="mk-chat" aria-hidden="true"><div class="mk-bub"><img src="../assets/come-vendiamo/mk-foto-agno-480.webp" srcset="../assets/come-vendiamo/mk-foto-agno-480.webp 480w, ../assets/come-vendiamo/hero-agno-1681-800.webp 800w" sizes="260px" alt="" width="480" height="270" loading="lazy" decoding="async"><div class="t"><b>Nuovo immobile in anteprima · Community Gold</b><strong>Agno · 4,5 locali · 195 m²</strong>Riservato ai membri Gold, prima della pubblicazione online.</div>
+<div class="mk-pill"><span>Dossier</span><span>Open house</span></div></div><div class="mk-bub me">Mi interessa, vorrei partecipare all'open house.</div></div>
+</div></div><p class="mk-cap">Anteprima ai clienti Gold<small>Esempio</small></p></div>
+<div class="mk-oh"><b>Open house riservato</b><div class="mk-ppl" role="img" aria-label="Da 3 a 5 persone"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></span><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></span><span class="o"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7"/></svg></span></div><p>Da 3 a 5 interessati Gold al massimo, tutti già incontrati in ufficio.</p></div></div></li><li class="mk-s" data-a><div class="mk-tx"><span class="mk-d"><i aria-hidden="true">3</i>Dal giorno 21</span><h3>Portali, social e sito.</h3><ul class="mk-l" aria-label="Portali, social e sito"><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg><span>Pubblicazione sui principali portali immobiliari svizzeri</span></li><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".6"/></svg><span>Instagram e Facebook, con il video dell'immobile e campagne sponsorizzate</span></li><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span>Scheda dell'immobile sul sito New Trends</span></li><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span>Ogni nuovo interessato viene invitato all'incontro Gold in ufficio, prima della visita</span></li></ul></div><div class="mk-vis mk-trio">
+<div><div class="mk-ph"><div class="mk-sc" role="img" aria-label="Esempio: l'annuncio della casa su un portale immobiliare"><div class="mk-pt-h" aria-hidden="true"><i>Acquistare · Agno</i></div>
+<div class="mk-pt-c" aria-hidden="true"><img src="../assets/come-vendiamo/mk-foto-agno-480.webp" srcset="../assets/come-vendiamo/mk-foto-agno-480.webp 480w, ../assets/come-vendiamo/hero-agno-1681-800.webp 800w" sizes="(min-width:980px) 220px, 45vw" alt="" width="480" height="270" loading="lazy" decoding="async"><div class="t"><strong>Appartamento · 4,5 locali</strong>Agno · 195 m²</div></div><div class="mk-sk" aria-hidden="true"><i></i><i></i><i></i></div><div class="mk-sk" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
+<p class="mk-cap">Portali immobiliari<small>Esempio</small></p></div>
+<div><div class="mk-ph"><div class="mk-sc" role="img" aria-label="Esempio: post sponsorizzato con il video della casa su Instagram e Facebook"><div class="mk-ig-h" aria-hidden="true"><span class="mk-av"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg></span><span><b>newtrends.re</b><small>Sponsorizzato</small></span></div>
+<div class="mk-ig-m" aria-hidden="true"><img src="../assets/come-vendiamo/mk-reel-agno-300.webp" srcset="../assets/come-vendiamo/mk-reel-agno-300.webp 300w, ../assets/come-vendiamo/mk-reel-agno-600.webp 600w" sizes="(min-width:980px) 220px, 45vw" alt="" width="300" height="533" loading="lazy" decoding="async"><span class="mk-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></div><div class="mk-ig-f" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M4 18l1.5-3.5A7.5 7.5 0 1 1 9 18.6z"/></svg><svg viewBox="0 0 24 24"><path d="M21 4L3 11l7 2 2 7z"/></svg></div></div></div>
+<p class="mk-cap">Instagram e Facebook<small>Esempio con il video</small></p></div>
+<div><div class="mk-ph"><div class="mk-sc shot"><img src="../assets/come-vendiamo/mk-sito-agno-300.webp" srcset="../assets/come-vendiamo/mk-sito-agno-300.webp 300w, ../assets/come-vendiamo/mk-sito-agno-600.webp 600w" sizes="(min-width:980px) 220px, 45vw" alt="La scheda dell'appartamento ad Agno sul sito New Trends, vista dal telefono" width="300" height="600" loading="lazy" decoding="async"></div></div><p class="mk-cap">Il nostro sito<small>La scheda dell'immobile</small></p></div>
+</div></li><li class="mk-s b" data-a><div class="mk-tx"><span class="mk-d"><i aria-hidden="true">4</i>Giorno 45</span><h3>Bilancio e strategia.</h3><p>Ti presentiamo i numeri della campagna. Insieme rivediamo il prezzo obiettivo e definiamo un nuovo accordo, anche sul prezzo minimo.</p><ul class="mk-l" aria-label="Bilancio e strategia"><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Visualizzazioni, richieste, contatti e visite</span></li><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/></svg><span>Prezzo obiettivo e prezzo minimo, decisi con te</span></li><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h4l3-7 3 14 3-7h3"/></svg><span>Da qui usiamo tutti i canali, tradizionali e digitali, più i nuovi contatti Gold arrivati dalla campagna social</span></li></ul></div><div class="mk-vis"><div class="mk-rep" role="group" aria-label="Esempio di bilancio al giorno 45"><span class="mk-tag">Esempio</span>
+<h4>Bilancio al giorno 45</h4><p>Ti aggiorniamo regolarmente e al giorno 45 ti presentiamo il bilancio completo della campagna.</p>
+<ul><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg><span>Visualizzazioni sui portali</span><i aria-hidden="true"></i></li><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><span>Richieste ricevute</span><i aria-hidden="true"></i></li><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.3 5 2.7 5 5.8"/></svg><span>Contatti qualificati</span><i aria-hidden="true"></i></li><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><span>Visite</span><i aria-hidden="true"></i></li></ul><ul class="sep"><li><svg class="cw-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12l3 3 5-6"/><circle cx="12" cy="12" r="9"/></svg><span>Prezzo obiettivo e prezzo minimo</span><em>decisi con te</em></li></ul><small>Esempio delle voci: i valori arrivano dalla campagna della tua casa.</small></div></div></li></ol>
 </div></section>
 
 <section class="cw-sec alt" id="foto" aria-labelledby="h-foto"><div class="wrap">
@@ -199,7 +397,7 @@ html body .cv .cw-hero .hero-sub{font-size:1.125rem!important;line-height:1.55;c
 
 <section class="cw-sec" id="domande" aria-labelledby="h-faq"><div class="wrap">
 <p class="eyebrow">Domande frequenti</p><h2 id="h-faq">In <em>breve.</em></h2>
-<div class="cw-faq"><details><summary>Come si inizia?</summary><div class="a"><p>Prenota l'incontro: ci vediamo nel nostro ufficio in Via Pretorio 11 a Lugano. <a href="vendere-casa.html#prenota">Prenota l'incontro per vendere</a></p></div></details><details><summary>Come stabilite il prezzo?</summary><div class="a"><p>Dopo il sopralluogo ti diamo un prezzo scritto e motivato, basato sulle vendite reali in zona. Per una prima idea c'è la <a href="valutazione-online.html">valutazione online</a>.</p></div></details><details><summary>Chi visita la mia casa?</summary><div class="a"><p>Solo acquirenti della Community Gold: sono già venuti nel nostro ufficio, con ricerca, budget e finanziamento verificati.</p></div></details><details><summary>Quali documenti servono?</summary><div class="a"><ul><li>Estratto del registro fondiario</li><li>Piani dell'immobile</li><li>Per la proprietà per piani: regolamento, ultimi verbali, spese e fondo di rinnovamento</li><li>Spese accessorie e polizza dello stabile</li><li>Certificato energetico (CECE), se c'è</li></ul><p>Se manca qualcosa, ne parliamo al primo incontro.</p></div></details></div>
+<div class="cw-faq"><details><summary>Qual è la vostra strategia di marketing?</summary><div class="a"><p>Per 20 giorni la tua casa va solo alla Community Gold, con piccoli open house riservati. Dal giorno 21 la pubblichiamo sui principali portali svizzeri, sui social con il video e sul nostro sito. Al giorno 45 ti presentiamo i numeri e decidiamo insieme come proseguire. <a href="#marketing">Guarda la strategia</a></p></div></details><details><summary>Come si inizia?</summary><div class="a"><p>Prenota l'incontro: ci vediamo nel nostro ufficio in Via Pretorio 11 a Lugano. <a href="vendere-casa.html#prenota">Prenota l'incontro per vendere</a></p></div></details><details><summary>Come stabilite il prezzo?</summary><div class="a"><p>Dopo il sopralluogo ti diamo un prezzo scritto e motivato, basato sulle vendite reali in zona. Per una prima idea c'è la <a href="valutazione-online.html">valutazione online</a>.</p></div></details><details><summary>Chi visita la mia casa?</summary><div class="a"><p>Solo acquirenti della Community Gold: sono già venuti nel nostro ufficio, con ricerca, budget e finanziamento verificati.</p></div></details><details><summary>Quali documenti servono?</summary><div class="a"><ul><li>Estratto del registro fondiario</li><li>Piani dell'immobile</li><li>Per la proprietà per piani: regolamento, ultimi verbali, spese e fondo di rinnovamento</li><li>Spese accessorie e polizza dello stabile</li><li>Certificato energetico (CECE), se c'è</li></ul><p>Se manca qualcosa, ne parliamo al primo incontro.</p></div></details></div>
 </div></section>
 
 <section class="cw-sec end" aria-labelledby="h-fine"><div class="wrap cw-final">
