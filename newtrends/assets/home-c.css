@@ -1,0 +1,71 @@
+/* 03.12.2026 sera · solo HOME (file proprio, caricato da team_v2.head("home") dopo site.css): banner Community Gold a tutta larghezza
+   (HTML in telefono.home_blocks) e più aria tra le sezioni dal computer (da 980 px). Telefono: banner compatto. */
+
+.tgb{position:relative;isolation:isolate;overflow:hidden;color:#fff;margin-top:clamp(64px,8vw,144px);padding-block:clamp(56px,8vw,120px);
+  background:radial-gradient(60% 90% at 88% 10%,rgba(31,79,216,.55) 0%,rgba(31,79,216,0) 70%),radial-gradient(50% 70% at 0% 100%,rgba(143,180,245,.14) 0%,rgba(143,180,245,0) 70%),linear-gradient(120deg,#0C1D44 0%,#0C1D44 46%,#143283 78%,#1F4FD8 118%)}
+.tgb-vis::before{content:"";position:absolute;width:420px;height:300px;border-radius:50%;background:radial-gradient(closest-side,rgba(143,180,245,.32),rgba(143,180,245,0));z-index:-1;pointer-events:none}
+.tgb-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);grid-template-areas:"txt vis" "steps steps";gap:0 clamp(40px,6vw,96px);align-items:center}
+.tgb-txt{grid-area:txt;min-width:0}
+.tgb .eyebrow{color:var(--sky)}
+.tgb h2{color:#fff;margin-top:12px;font-size:clamp(2rem,1.2rem + 2.4vw,3.4rem);line-height:1.06;letter-spacing:-.02em;max-width:17ch}
+.tgb h2 em{font-family:var(--f-display);font-style:italic;font-weight:700;color:var(--sky)}
+.tgb-s{margin-top:20px;max-width:50ch;font-size:clamp(1.0625rem,1rem + .25vw,1.2rem);line-height:1.6;color:#D5DEF0}
+.tgb-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin-top:32px}
+html body .tgb .tgb-go{background:#fff;color:#0C1D44;border-color:#fff}
+html body .tgb .tgb-go:hover{background:var(--sky);border-color:var(--sky);color:#0C1D44}
+.tgb-more{color:#fff;font-weight:600;text-decoration:underline;text-decoration-color:rgba(143,180,245,.7);text-underline-offset:5px;text-decoration-thickness:1px}
+.tgb-more:hover{color:var(--sky)}
+.tgb :is(a,.btn):focus-visible{outline:2px solid #fff;outline-offset:3px}
+.tgb-vis{grid-area:vis;position:relative;z-index:0;display:flex;justify-content:center;align-items:center;min-width:0}
+.tgb-vis .tessera{transform:rotate(-4deg)!important;animation:none!important;width:340px;max-width:100%;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.tgb-steps{grid-area:steps;list-style:none;margin:clamp(48px,5vw,72px) 0 0;padding:clamp(32px,3.5vw,48px) 0 0;border-top:1px solid rgba(255,255,255,.16);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px)}
+.tgb-steps li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start;min-width:0}
+.tgb-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(143,180,245,.14);color:var(--sky);box-shadow:inset 0 0 0 1px rgba(143,180,245,.28)}
+.tgb-steps b{display:flex;align-items:baseline;gap:8px;font-size:1.125rem;line-height:1.3;font-weight:700;color:#fff}
+.tgb-n{font-variant-numeric:lining-nums tabular-nums;font-style:normal;font-size:.8125rem;font-weight:700;color:var(--sky);letter-spacing:.04em}
+.tgb-n::after{content:" ·"}
+.tgb-steps li>div>span{display:block;margin-top:6px;font-size:.98rem;line-height:1.5;color:#C3CEE6}
+@media (min-width:761px) and (max-width:979px){.tgb-in{grid-template-columns:minmax(0,1fr) minmax(0,.8fr)}.tgb-steps{grid-template-columns:minmax(0,1fr)}.tgb-vis .tessera{width:280px}}
+@media (max-width:760px){
+  .tgb{margin-top:60px;padding-block:44px 48px}
+  .tgb-vis::before{width:300px;height:220px}
+  .tgb-in{grid-template-columns:minmax(0,1fr);grid-template-areas:none}
+  .tgb-txt{display:contents}
+  .tgb-txt>.eyebrow{grid-row:1}.tgb h2{grid-row:2}.tgb-s{grid-row:3}.tgb-vis{grid-area:auto;grid-row:4}.tgb-steps{grid-area:auto;grid-row:5}.tgb-cta{grid-row:6}
+  .tgb h2{font-size:1.85rem;margin-top:8px}
+  .tgb-s{margin-top:12px;font-size:1rem;line-height:1.55}
+  .tgb-vis{margin-top:24px}
+  .tgb-vis .tessera{width:300px;zoom:.66;transform:rotate(-3deg)!important}
+  .tgb-steps{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:24px;padding-top:22px}
+  .tgb-steps li{grid-template-columns:40px minmax(0,1fr);gap:12px}
+  .tgb-ic{width:40px;height:40px;border-radius:12px}
+  .tgb-ic svg{width:20px;height:20px}
+  .tgb-steps b{font-size:1rem}
+  .tgb-steps li>div>span{margin-top:2px;font-size:.9rem;line-height:1.45}
+  .tgb-cta{flex-direction:column;align-items:stretch;gap:16px;margin-top:26px;text-align:center}
+  html body .tgb .tgb-go{width:100%;justify-content:center;white-space:normal;text-align:center}
+}
+/* --- computer (da 980 px): più aria tra le sezioni (120-150 px) e dentro (48-64 px) --- */
+@media (min-width:980px){
+  html body.pg-home #vetrina{padding-top:clamp(104px,9vw,144px)}
+  html body.pg-home #vetrina .sec-head{margin-bottom:56px}
+  html body.pg-home #vetrina .grid{gap:56px 32px}
+  html body.pg-home #vetrina p:has(>.btn-ink){margin-top:56px!important}
+  html body.pg-home .trf a{margin-top:28px}
+  html body.pg-home .tabout{padding-top:clamp(112px,10vw,152px)}
+  html body.pg-home .tabout-in{gap:clamp(56px,6vw,104px)}
+  html body.pg-home .tabout h2{margin-top:14px}
+  html body.pg-home .tabout-p{margin-top:24px}
+  html body.pg-home .tabout-p2{margin-top:14px}
+  html body.pg-home .tabout-f{margin-top:36px;padding-top:28px;gap:24px}
+  html body.pg-home .tabout-more{margin-top:32px}
+  html body.pg-home .tgb{margin-top:clamp(112px,10vw,152px)}
+  html body.pg-home .tm2-home{padding-top:clamp(112px,10vw,152px)}
+  html body.pg-home .tm2-home .tm2-head{margin-bottom:56px}
+  html body.pg-home .tcont{padding-block:clamp(112px,10vw,152px) clamp(120px,10vw,160px)}
+  html body.pg-home .tcont-in{max-width:none;padding:clamp(64px,6vw,88px) clamp(32px,6vw,96px)}
+  html body.pg-home .tcont-s{margin-top:18px}
+  html body.pg-home .tcont .tcont-go{margin-top:32px}
+  html body.pg-home .tcont-sell{margin-top:28px}
+}
+
