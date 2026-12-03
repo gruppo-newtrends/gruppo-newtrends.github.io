@@ -1557,7 +1557,7 @@ html body .drawer>.btn{width:100%;justify-content:center}
 @media (prefers-reduced-motion:reduce){html body .drawer,.drawer-ov{transition:none}}
 
 /* --- HOME (telefono e computer): una storia sola. Le sezioni tolte restano nell'HTML (link e testi per Google), solo nascoste --- */
-.pg-home :is(.paths,.stats-wrap,.mtiles,.mrev,.rft,#zone,#metodo,.tm2-home,#contatti,.revg,.hero-quick,.hero .trust),
+.pg-home :is(.paths,.stats-wrap,.mtiles,.mrev,.rft,#zone,#metodo,#contatti,.revg,.hero-quick,.hero .trust),
 .pg-home main>section.sec:has(.owners),.pg-home main>section.sec:has(.sits),.pg-home main>.wrap:has(>.alert){display:none!important}
 html body.pg-home #vetrina .lead{display:none}
 html body.pg-home #vetrina{padding-bottom:0}
@@ -1597,6 +1597,65 @@ html body .tgold .btn:hover{background:#fff;color:#0C1D44}
   html body .ftr .social a{padding:.25rem .7rem;font-size:.875rem}
   html body .ftr p{margin-top:12px!important;font-size:.95rem}
   html body .ftr .ftr-bot{margin-top:28px;padding-top:16px}
+}
+
+/* ===== 03.12.2026 · home più completa: Chi siamo, Community Gold, team, un solo contatto (telefono.py) ===== */
+html body.pg-home .tduo{padding-block:clamp(56px,6.5vw,96px) 0}
+html body.pg-home .tduo-in{grid-template-columns:minmax(0,1fr)}
+html body.pg-home .tgold{grid-template-columns:auto minmax(0,1fr);max-width:1040px;margin-inline:auto;width:100%}
+.tabout{padding-block:clamp(56px,6.5vw,96px) 0}
+.tabout-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
+.tabout-ph{margin:0;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:4/3;background:var(--surface)}
+.tabout-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.tabout h2{margin-top:8px;font-size:clamp(1.9rem,1.2rem + 1.8vw,2.8rem);line-height:1.1}
+.tabout-p{margin-top:16px;font-size:1.0625rem;line-height:1.6;color:var(--ink);max-width:54ch}
+.tabout-p2{margin-top:10px;font-size:1.0625rem;line-height:1.6;color:var(--muted);max-width:54ch}
+.tabout-f{list-style:none;margin:24px 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tabout-f li{min-width:0}
+.tabout-f a{display:block;color:inherit;text-decoration:none}
+.tabout-f a span{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.tabout-f a:hover span{color:var(--ink)}
+.tabout-f li:last-child b{white-space:nowrap}
+html body.pg-home .zw{display:none!important}   /* home: dopo il contatto solo il piede (il riquadro resta nell'HTML) */
+.tabout-f b{display:block;font-family:var(--f-body);font-style:normal;font-weight:700;font-size:clamp(1.15rem,1rem + .5vw,1.45rem);line-height:1.15;letter-spacing:-.01em;color:var(--ink);font-variant-numeric:lining-nums}
+.tabout-f b small{font-size:.7em;font-weight:600;color:var(--muted);margin-left:1px}
+.tabout-f span{display:block;margin-top:4px;overflow-wrap:break-word;hyphens:auto;font-size:.9375rem;line-height:1.35;color:var(--muted)}
+.tabout-more{display:inline-block;margin-top:22px;font-weight:600}
+html body.pg-home .tm2-home{padding-block:clamp(56px,6.5vw,96px) 0}
+html body.pg-home .tm2-home .tm2-head .lead{display:none}
+.tcont{padding-block:clamp(56px,6.5vw,96px) clamp(64px,7vw,104px)}
+.tcont-in{max-width:760px;margin-inline:auto;text-align:center;background:var(--surface);border-radius:var(--r-lg);padding:clamp(36px,5vw,56px) clamp(22px,4vw,56px)}
+.tcont h2{font-size:clamp(1.9rem,1.2rem + 1.8vw,2.8rem);line-height:1.1}
+.tcont-s{margin:12px auto 0;max-width:44ch;font-size:1.0625rem;line-height:1.55;color:var(--muted)}
+html body .tcont .tcont-go{margin-top:24px;min-width:240px;justify-content:center}
+.tcont-2{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tcont-2 a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:.9375rem;background:var(--paper);transition:border-color .2s}
+.tcont-2 a:hover{border-color:var(--brass)}
+.tcont-2 svg{flex:none;width:18px;height:18px}
+.tcont-2 a:first-child svg{fill:#1FA855}
+.tcont-2 a:last-child svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.tcont-sell{margin:22px 0 0;font-size:1rem;line-height:1.5;color:var(--muted)}
+.tcont-sell a{color:var(--ink);font-weight:600;text-underline-offset:3px}
+@media (max-width:980px){html body.pg-home .tgold{max-width:none}}
+@media (max-width:760px){
+  .tabout{padding-top:60px}
+  .tabout-in{grid-template-columns:minmax(0,1fr);gap:22px}
+  .tabout-ph{aspect-ratio:16/10}
+  .tabout h2{font-size:1.9rem}
+  .tabout-p,.tabout-p2{font-size:1rem}
+  .tabout-f{gap:12px;margin-top:20px;padding-top:16px;grid-template-columns:minmax(0,.8fr) minmax(0,1.05fr) minmax(0,1.4fr)}
+  .tabout-f b{font-size:1.1rem}
+  .tabout-f span{font-size:.875rem}
+  html body.pg-home .tduo{padding-top:60px}
+  html body.pg-home .tgold{display:block}
+  html body.pg-home .tm2-home{padding-top:60px}
+  html body.pg-home .tm2-home .tm2-head{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+  .tcont{padding-block:60px 64px}
+  .tcont-in{padding:32px 20px}
+  .tcont h2{font-size:1.9rem}
+  .tcont-s{font-size:1rem}
+  html body .tcont .tcont-go{width:100%;min-width:0}
+  .tcont-2 a{flex:1 1 0;justify-content:center;padding:0 12px}
 }
 
 @media (max-width:760px){
