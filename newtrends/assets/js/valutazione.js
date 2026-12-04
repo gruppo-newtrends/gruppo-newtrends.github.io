@@ -170,7 +170,9 @@
       stato: val("stato"), piano: val("piano"), esterno: val("esterno"), box: +val("box") || 0, esterni: +val("esterni") || 0, vista: val("vista"), energia: val("energia") };
   }
   // 24.11.2026: canale di provenienza (?src= del QR, dell'inserzione o del messaggio privato) per il CRM; solo [a-z0-9-], massimo 40 caratteri
-  function srcPagina() { try { var m = /[?&]src=([^&#]*)/.exec(location.search || ""); return m ? decodeURIComponent(m[1].replace(/\+/g, " ")).toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40) : ""; } catch (e) { return ""; } }
+  function srcPagina() { try { var m = /[?&]src=([^&#]*)/.exec(location.search || ""); return m ? decodeURIComponent(m[1].replace(/\+/g, " ")).toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40) : srcVisita(); } catch (e) { return ""; } }
+  // 04.12.2026 (punto 2.17): senza ?src= nell'indirizzo, la provenienza della visita salvata da app.js (es. instagram-bio, qr-tv-destra, facebook.com)
+  function srcVisita() { try { var o = JSON.parse(sessionStorage.getItem("nt_src") || "null"); return o && o.v ? String(o.v).replace(/[^a-z0-9-]/g, "").slice(0, 40) : ""; } catch (e) { return ""; } }
   function code() { var t = new Date(); return "NT-V" + String(t.getFullYear()).slice(2) + String(t.getMonth() + 1).padStart(2, "0") + String(t.getDate()).padStart(2, "0") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(); }
   function optText(name) { var el = form.elements[name]; if (!el) return ""; if (el.tagName === "SELECT") return el.value ? el.options[el.selectedIndex].text : ""; var r = $$('[name="' + name + '"]:checked', form).map(function (x) { var l = x.closest("label"), b = l && l.querySelector("b"); return (b || l) ? (b || l).textContent.trim().replace(/\s+/g, " ") : x.value; }); return r.join(", "); }
 

@@ -4,6 +4,14 @@ var C=window.NT||{};var L=C.i18n||{};
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function store(k,v){try{if(v===undefined){return JSON.parse(localStorage.getItem(k)||"null")}localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+// 04.12.2026 provenienza della visita (punto 2.17, ok Emanuela): src / utm_* dell'indirizzo, oppure il sito da cui si arriva (solo il nome, es. instagram.com).
+// Solo il primo ingresso della visita, solo in questa scheda (sessionStorage): niente cookie, niente dati della persona, nessun invio.
+// Arriva al CRM soltanto dentro il messaggio di un modulo che la persona invia («Provenienza: ...»).
+var NTSRC=(function(){var K="nt_src",o=null;try{o=JSON.parse(sessionStorage.getItem(K)||"null")}catch(e){}if(o&&o.s)return o;o=null;
+ try{var q=new URLSearchParams(location.search),u=[],v1="";["src","utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(k){var v=q.get(k);if(v){v=String(v).replace(/[^\w .:\/-]/g,"").slice(0,60);if(v){u.push(k+"="+v);if(!v1)v1=v}}});
+  if(!u.length&&document.referrer){var h="";try{h=new URL(document.referrer).hostname.replace(/^(www|m|l|lm)\./,"")}catch(e){}if(h&&h!==location.hostname){u.push("da "+h.slice(0,60));v1=h}}
+  if(u.length){o={s:u.join("; "),v:v1.toLowerCase().replace(/[^a-z0-9-]+/g,"-").slice(0,40),p:location.pathname.replace(/^.*\/newtrends\//,"/").slice(0,80)};sessionStorage.setItem(K,JSON.stringify(o))}}catch(e){}
+ return o})();
 // header
 var hdr=$(".hdr");function onS(){if(hdr&&document.body.classList.contains("home")){hdr.classList.toggle("solid",window.scrollY>40)}}
 window.addEventListener("scroll",onS,{passive:true});onS();
@@ -107,7 +115,7 @@ $$("form[data-form]").forEach(function(f){f.addEventListener("submit",function(e
  function render(live){var w2=live?(f.getAttribute("data-wa")||wa):wa;box.innerHTML="<h3>"+L.okT2+"</h3>"+(live?"<p>"+L.ok2+"</p><p>"+L.okWa2+"</p><div class='acts'><a class='btn btn-line' target='_blank' rel='noopener' href='"+w2+"'>WhatsApp</a></div>":"<p role='alert'>"+L.ko2+"</p><div class='acts'><a class='btn btn-gold' target='_blank' rel='noopener' href='"+wa+"'>WhatsApp</a></div>")}
  // al CRM del gruppo (campi che accetta: name, email, phone, kind, town, message, consent, newsletter, website); se non risponde resta WhatsApp
  var it=f.elements.intent,kind=it&&it.options?it.options[it.selectedIndex].text:"";if(f.dataset.kind)kind=f.dataset.kind+(kind?" · "+kind:"");if(!kind)kind=data.form;var extra=lines.slice(1).filter(function(l){return !/^(Nome|Name|Nom|Email|E-Mail|E-mail|Telefono|Telefon|Phone|Téléphone)\b/.test(l)});
- var crm={company:C.company||"newtrends",name:data.name||"",email:data.email||"",phone:data.phone||"",kind:kind,town:data.town||"",message:["Modulo: "+data.form+" · "+data.page+" · "+data.lang+" · "+data.code].concat(extra).join("\n"),consent:true,newsletter:false,website:data.website||""};
+ var crm={company:C.company||"newtrends",name:data.name||"",email:data.email||"",phone:data.phone||"",kind:kind,town:data.town||"",message:["Modulo: "+data.form+" · "+data.page+" · "+data.lang+" · "+data.code].concat(extra).concat(NTSRC&&!(f.elements.utm&&f.elements.utm.value)?[("Provenienza: "+NTSRC.s+" (entrata "+NTSRC.p+")").replace(/(immobile|property|objekt|bien)-/gi,"$1 ")]:[]).join("\n"),consent:true,newsletter:false,website:data.website||""};
  if(C.endpoint){fetch(C.endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(crm)}).then(function(r){render(r.ok)},function(){render(false)})}else{render(false)}
  f.replaceWith(box);box.scrollIntoView({behavior:"smooth",block:"center"})})});
 // scheda immobile: foto ingrandita (Esc, clic fuori o pulsante chiudono), condividi (menu del telefono o copia del link)

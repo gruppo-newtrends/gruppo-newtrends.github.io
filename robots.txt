@@ -1,2 +1,7 @@
 User-agent: *
+# 04.12.2026 (punto 1.1, ok Emanuela): Google legge SOLO il sito New Trends in /newtrends/.
+# Il resto (link in bio, Edil Trend, Archi Trend, pagine di servizio) resta chiuso come prima.
+Allow: /newtrends/
 Disallow: /
+
+Sitemap: https://gruppo-newtrends.github.io/newtrends/sitemap.xml
