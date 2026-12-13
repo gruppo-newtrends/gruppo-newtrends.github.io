@@ -48,6 +48,12 @@ legend small,.lbl small{font-weight:400;color:var(--muted);font-size:.88rem}
 .stars input:focus-visible+svg{outline:2px solid var(--sky);outline-offset:2px;border-radius:8px}
 .stars label:active svg{transform:scale(.92)}
 .slabel{margin:8px 0 0;color:var(--muted);font-size:.92rem;min-height:1.4em}
+/* 13.12.2026 (bug check): l'avviso «Scegli da 1 a 5 stelle» sta subito sotto le stelle (prima era sotto il pulsante, fuori schermo sul telefono) */
+.serr{margin:10px 0 0;display:flex;align-items:center;gap:10px;color:#fff;font-size:.95rem;font-weight:600;line-height:1.35}
+.serr::before{content:"";flex:0 0 4px;align-self:stretch;min-height:1.35em;border-radius:2px;background:var(--sky)}
+.serr:empty{margin:0}.serr:empty::before{display:none}
+.stars.need{width:max-content;max-width:100%;outline:2px solid var(--sky);outline-offset:6px;border-radius:12px}
+#fstelle{scroll-margin:24px}
 textarea,input[type=text],input[type=tel]{width:100%;font:400 1rem/1.4 var(--sans);color:var(--fg);background:#ffffff0f;border:1px solid #ffffff2e;border-radius:12px;padding:12px 14px}
 textarea{min-height:96px;resize:vertical}
 textarea::placeholder,input::placeholder{color:#B9C5E099}
@@ -108,7 +114,7 @@ footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);text-al
       <button type="button" class="more" id="more" aria-expanded="false">Altre persone del team</button>
     </fieldset>
 
-    <fieldset>
+    <fieldset id="fstelle" aria-describedby="serr">
       <legend>Come valuti l’incontro?</legend>
       <div class="stars" id="stars">
         <label title="1 su 5"><input type="radio" name="stelle" value="1" aria-label="1 stella su 5"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></label>
@@ -117,6 +123,7 @@ footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);text-al
         <label title="4 su 5"><input type="radio" name="stelle" value="4" aria-label="4 stelle su 5"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></label>
         <label title="5 su 5"><input type="radio" name="stelle" value="5" aria-label="5 stelle su 5"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></label>
       </div>
+      <p class="serr" id="serr" role="alert" aria-live="assertive" aria-atomic="true"></p>
       <p class="slabel" id="slabel" aria-live="polite"></p>
     </fieldset>
 
@@ -171,9 +178,18 @@ footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);text-al
   });
 
   var stars = [].slice.call(document.querySelectorAll("#stars label"));
+  var starsBox = document.getElementById("stars"), serr = document.getElementById("serr");
+  function chiediStelle() {
+    serr.textContent = "Scegli da 1 a 5 stelle.";
+    starsBox.classList.add("need");
+    var fs = document.getElementById("fstelle"), first = starsBox.querySelector("input");
+    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try { fs.scrollIntoView({ behavior: calmo ? "auto" : "smooth", block: "center" }); } catch (x) { fs.scrollIntoView(); }
+    try { first.focus({ preventScroll: true }); } catch (x) { first.focus(); }
+  }
   function paint(n) { stars.forEach(function (l, i) { l.classList.toggle("on", i < n); }); }
   stars.forEach(function (l, i) {
-    l.querySelector("input").addEventListener("change", function () { paint(i + 1); document.getElementById("slabel").textContent = LABEL[i + 1]; err.textContent = ""; });
+    l.querySelector("input").addEventListener("change", function () { paint(i + 1); document.getElementById("slabel").textContent = LABEL[i + 1]; err.textContent = ""; serr.textContent = ""; starsBox.classList.remove("need"); });
   });
 
   var nome = document.getElementById("nome"), tel = document.getElementById("telefono"), box = document.getElementById("consentBox"), consent = document.getElementById("consent");
@@ -191,7 +207,8 @@ footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);text-al
   f.addEventListener("submit", function (e) {
     e.preventDefault(); err.textContent = "";
     var stelle = val("stelle");
-    if (!stelle) { err.textContent = "Scegli da 1 a 5 stelle."; return; }
+    if (!stelle) { chiediStelle(); return; }
+    serr.textContent = ""; starsBox.classList.remove("need");
     var p = personal();
     if (p && !consent.checked) { err.textContent = "Per lasciarci nome e telefono serve il tuo ok qui sopra (oppure lasciali vuoti)."; return; }
     var payload = { company: "nt-feedback", kind: "Valutazione incontro", stelle: Number(stelle), consulente: val("consulente"),
