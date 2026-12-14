@@ -47,3 +47,27 @@
   .tmc-foot{margin-top:4px}
 }
 @media (prefers-reduced-motion:reduce){.tmc-card{transition:none}}
+/* 14.12.2026 Emanuela «le foto del team mettile tutte a vista, non che scorrono, così sono troppo grandi»: griglia ferma con tutte le persone,
+   foto più piccole con lo stesso taglio (quadrate, volto in alto), nome e ruolo sotto. Computer 5 per riga, tablet 4, telefono 3. Niente frecce né scorrimento. */
+.tmc-grid .tmc-track{display:grid;grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,210px));justify-content:start;grid-auto-columns:auto;gap:22px 18px;margin:0;padding:0;list-style:none}
+.tmc-grid .tmc-card{border-radius:16px}
+.tmc-grid .tmc-ph{aspect-ratio:1/1}
+.tmc-grid .tmc-ph img{object-position:50% 12%}
+.tmc-grid .tmc-ini span{width:52%;font-size:clamp(1.5rem,1rem + 1.2vw,2.1rem);box-shadow:0 0 0 5px rgba(255,255,255,.7),0 12px 24px -14px rgba(12,29,68,.6)}
+.tmc-grid .tmc-ini::before{inset:10px;border-radius:10px}
+.tmc-grid .tmc-txt{padding:12px 14px 14px;gap:3px}
+.tmc-grid .tmc-txt h3{font-size:1rem}
+.tmc-grid .tmc-role{font-size:.8125rem}
+.tmc-grid .tmc-desc{display:none}
+@media (max-width:1180px){.tmc-grid .tmc-track{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:979px){.tmc-grid .tmc-track{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px}}
+@media (max-width:760px){
+  .tmc-grid .tmc-track{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
+  .tmc-grid .tmc-ph{aspect-ratio:1/1}
+  .tmc-grid .tmc-card{border-radius:12px}
+  .tmc-grid .tmc-txt{padding:8px 8px 10px}
+  .tmc-grid .tmc-txt h3{font-size:.875rem;line-height:1.2}
+  .tmc-grid .tmc-role{font-size:.75rem;line-height:1.25}
+}
+@media (max-width:359px){.tmc-grid .tmc-track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tmc-grid .tmc-txt h3,.tmc-grid .tmc-role{overflow-wrap:anywhere}
